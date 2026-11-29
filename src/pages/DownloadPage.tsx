@@ -10,6 +10,11 @@ import {
   IconTerminal2,
 } from "@tabler/icons-react";
 import { CodeBlock } from "@/components/shared/CodeBlock";
+import { CopyButton } from "@/components/shared/CopyButton";
+import {
+  SNAP_INSTALL_CMD,
+  SnapStoreBadge,
+} from "@/components/shared/SnapStoreBadge";
 import { useTranslation } from "@/lib/i18n";
 import { formatBytes, useLatestRelease } from "@/lib/releaseClient";
 import type { ReleaseAssetInfo } from "@/types/release";
@@ -85,7 +90,7 @@ export function DownloadPage() {
   const nsisName =
     release.assets["windows-nsis"]?.name ?? `AlgoJava_${release.version}_x64-setup.exe`;
 
-  const linuxInstallCommands = `# AppImage (any distro)\nchmod +x ${appImageName}\n./${appImageName}\n\n# Debian / Ubuntu\nsudo apt install ./${debName}\n\n# Fedora / RHEL\nsudo dnf install ./${rpmName}`;
+  const linuxInstallCommands = `# Snap Store (includes OpenJDK 21)\n${SNAP_INSTALL_CMD}\n\n# AppImage (any distro)\nchmod +x ${appImageName}\n./${appImageName}\n\n# Debian / Ubuntu\nsudo apt install ./${debName}\n\n# Fedora / RHEL\nsudo dnf install ./${rpmName}`;
 
   const winVerifyCmd = `Get-FileHash .\\${nsisName} -Algorithm SHA256\n# Compare with SHA256SUMS.txt`;
   const linuxVerifyCmd = `sha256sum -c SHA256SUMS.txt --ignore-missing`;
@@ -204,6 +209,32 @@ export function DownloadPage() {
           <h2 className="font-[family-name:var(--font-sans)] text-xl font-bold text-[var(--text-primary)]">
             {t("download.linuxSection")}
           </h2>
+        </div>
+
+        <div className="algo-surface flex flex-col justify-between gap-4 p-6 md:flex-row md:items-center">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                {t("download.snapStoreCardTitle")}
+              </h3>
+              <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                {t("home.quickDownload.snapBadge")}
+              </span>
+            </div>
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              {t("download.snapStoreCardDesc")}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-input)] px-3 py-1.5">
+              <code className="font-[family-name:var(--font-mono)] text-xs text-[var(--text-primary)]">
+                {SNAP_INSTALL_CMD}
+              </code>
+              <CopyButton text={SNAP_INSTALL_CMD} />
+            </div>
+            <SnapStoreBadge />
+          </div>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">

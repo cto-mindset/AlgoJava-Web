@@ -54,6 +54,16 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href="https://snapcraft.io/algojava"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-[var(--text-primary)]"
+                >
+                  {t("footer.snapStore")}
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://github.com/cto-mindset/algojava-releases/releases"
                   target="_blank"
                   rel="noopener noreferrer"

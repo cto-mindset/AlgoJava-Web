@@ -39,6 +39,7 @@
     "ctaDownloadDefault": "Download AlgoJava {{version}}",
     "ctaAllPlatforms": "All Platforms & SHA-256",
     "ctaJdkGuide": "Need JDK 17+ / 21? Setup Guide",
+    "storeBadgesLabel": "Official Store",
     "screenshotAlt": "AlgoJava desktop dashboard showing live workspace stats and 10 Java problem tracks",
     "metrics": {
       "problemsValue": "320",
@@ -83,6 +84,9 @@
       "nsisDesc": "Per-user installer with seamless in-app auto-updates (no admin prompt needed).",
       "msiTitle": "Windows MSI Installer (.msi)",
       "msiDesc": "Standard enterprise Windows Installer package for machine-wide setup.",
+      "snapTitle": "Snap Store (Recommended for Linux)",
+      "snapBadge": "JDK 21 Included",
+      "snapDesc": "One-command Linux install with bundled Eclipse Temurin OpenJDK 21 and automatic Snap Store updates — no manual JDK setup required.",
       "appImageTitle": "Linux AppImage (.AppImage)",
       "appImageDesc": "Portable single-file Linux binary with signed Ed25519 in-app updates.",
       "debTitle": "Debian / Ubuntu Package (.deb)",
@@ -94,13 +98,13 @@
       "eyebrow": "Frequently Asked Questions",
       "title": "Common questions before installing",
       "q1": "Do I need Java (JDK) installed separately?",
-      "a1": "Yes. AlgoJava runs your code with a real local Java compiler (JDK 17 or 21 LTS recommended) instead of emulating Java. Our JDK Setup Guide shows how to install Adoptium Temurin in 2 minutes.",
+      "a1": "For Windows and direct Linux installers (.AppImage, .deb, .rpm), yes — AlgoJava runs your code with a real local Java compiler (JDK 17 or 21 LTS recommended) instead of emulating Java. If you install on Linux via Snap Store (sudo snap install algojava), Eclipse Temurin OpenJDK 21 is already bundled inside the app.",
       "q2": "Does AlgoJava work completely without internet?",
       "a2": "Yes. All 320 problems, test cases, solutions, hints, and your local SQLite progress database are bundled inside the app. Internet is only used if you voluntarily check for app updates.",
       "q3": "What if Windows Defender SmartScreen shows an unknown publisher prompt?",
       "a3": "Because AlgoJava is a 100% free independent project without a paid commercial Authenticode certificate yet, Windows may ask for confirmation on the first launch. You can verify the exact SHA-256 hash against SHA256SUMS.txt on our Download page.",
       "q4": "Which Linux package should I pick?",
-      "a4": "Choose .AppImage if you want automatic in-app updates across any distro, .deb for Ubuntu/Debian/Mint, or .rpm for Fedora/RHEL/openSUSE.",
+      "a4": "Choose Snap Store (sudo snap install algojava) for zero-setup bundled OpenJDK 21 and automatic updates. Otherwise choose .AppImage for portable use across any distro, .deb for Ubuntu/Debian/Mint, or .rpm for Fedora/RHEL/openSUSE.",
       "q5": "Are my solved problems and drafts preserved when updating?",
       "a5": "Yes. Your progress lives in your user AppData/Config SQLite database and settings.json, separate from the app binary, so upgrading from v1.1.0 to v1.2.0 keeps everything intact."
     },
@@ -122,6 +126,8 @@
     "downloadBtn": "Download",
     "windowsSection": "Windows (x86_64)",
     "linuxSection": "Linux (x86_64 / amd64)",
+    "snapStoreCardTitle": "Install via Snap Store (Bundled OpenJDK 21)",
+    "snapStoreCardDesc": "Fastest Linux setup across Ubuntu, Mint, Fedora, Debian, and more — includes Eclipse Temurin JDK 21 and automatic Snap Store updates.",
     "linuxTipTitle": "Quick Linux Terminal Commands",
     "verifyTitle": "Verify Download Integrity (SHA-256)",
     "verifyBody": "Compare your downloaded installer against SHA256SUMS.txt before running it.",
@@ -131,7 +137,7 @@
     "requirementsTitle": "System Requirements",
     "reqOsWin": "Windows 10 or Windows 11 (64-bit, WebView2 included on modern Windows)",
     "reqOsLinux": "Linux x86_64 (Ubuntu 22.04+, Fedora, Arch, Mint) with WebKitGTK 4.1",
-    "reqJdk": "Local Java Development Kit (JDK 17+ or JDK 21 LTS recommended) — see JDK Guide",
+    "reqJdk": "Local JDK 17+ / 21 LTS for Windows and direct Linux packages (Linux Snap already bundles OpenJDK 21)",
     "reqDisk": "~120 MB free disk space + minimal RAM"
   },
   "jdkDocs": {
@@ -182,6 +188,7 @@
   "footer": {
     "tagline": "Offline-first Java & algorithms desktop studio — built for focused practice on Windows and Linux.",
     "product": "Product",
+    "snapStore": "Snap Store (Linux)",
     "resources": "Resources",
     "community": "Dylan Labs",
     "copyright": "© {{year}} Dylan Labs · Dilshod Fayzullayev (Dylan). All product screenshots and curriculum crafted for AlgoJava."

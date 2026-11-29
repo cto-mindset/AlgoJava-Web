@@ -44,11 +44,21 @@ describe("AlgoJava website pages", () => {
       await screen.findByText(/Java va Algoritmlarni/i)
     ).toBeInTheDocument();
 
+    const snapImg = screen.getByAltText("Get it from the Snap Store");
+    expect(snapImg).toHaveAttribute(
+      "src",
+      "https://snapcraft.io/en/dark/install.svg"
+    );
+
     const themeBtn = screen.getByRole("button", {
       name: /Rang mavzusini almashtirish/i,
     });
     fireEvent.click(themeBtn);
     expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(snapImg).toHaveAttribute(
+      "src",
+      "https://snapcraft.io/en/light/install.svg"
+    );
   });
 
   it("renders DownloadPage with Windows, Linux, and SHA-256 verification sections", async () => {
@@ -60,6 +70,11 @@ describe("AlgoJava website pages", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("AlgoJava_1.2.0_x64-setup.exe")).toBeInTheDocument();
     expect(screen.getByText("AlgoJava_1.2.0_amd64.AppImage")).toBeInTheDocument();
+    expect(screen.getByText("sudo snap install algojava")).toBeInTheDocument();
+    const snapLinks = screen.getAllByRole("link", {
+      name: /Get it from the Snap Store/i,
+    });
+    expect(snapLinks[0]).toHaveAttribute("href", "https://snapcraft.io/algojava");
     expect(screen.getByText(/Verify Download Integrity/i)).toBeInTheDocument();
   });
 

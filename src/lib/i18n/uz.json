@@ -39,6 +39,7 @@
     "ctaDownloadDefault": "AlgoJava {{version}} ni yuklab olish",
     "ctaAllPlatforms": "Barcha tizimlar va SHA-256",
     "ctaJdkGuide": "JDK 17+ / 21 kerakmi? O'rnatish qo'llanmasi",
+    "storeBadgesLabel": "Rasmiy do'kon",
     "screenshotAlt": "AlgoJava desktop boshqaruv paneli: jonli statistika va 10 ta Java mavzu yo'nalishi",
     "metrics": {
       "problemsValue": "320",
@@ -83,6 +84,9 @@
       "nsisDesc": "Avtomatik yangilanishlarni qo'llab-quvvatlaydigan eng qulay foydalanuvchi o'rnatuvchisi.",
       "msiTitle": "Windows MSI o'rnatuvchi (.msi)",
       "msiDesc": "Tizim bo'ylab o'rnatish uchun standart Windows Installer paketi.",
+      "snapTitle": "Snap Store (Linux uchun tavsiya etiladi)",
+      "snapBadge": "JDK 21 ichida",
+      "snapDesc": "Eclipse Temurin OpenJDK 21 ichiga qo'shilgan va avtomatik yangilanadigan bitta buyruqli Linux o'rnatish — alohida JDK sozlash shart emas.",
       "appImageTitle": "Linux AppImage (.AppImage)",
       "appImageDesc": "Barcha Linux distributivlarida ishlaydigan va avtomatik yangilanadigan yagona fayl.",
       "debTitle": "Debian / Ubuntu paketi (.deb)",
@@ -94,13 +98,13 @@
       "eyebrow": "Ko'p beriladigan savollar",
       "title": "O'rnatishdan oldingi muhim savollar",
       "q1": "Java (JDK) alohida o'rnatilishi kerakmi?",
-      "a1": "Ha. AlgoJava kodingizni soxta emulyatorda emas, haqiqiy lokal Java kompilyatorida (JDK 17 yoki 21 LTS tavsiya etiladi) ishlatadi. Saytimizdagi JDK qo'llanmada Adoptium Temurin ni 2 daqiqada o'rnatish ko'rsatilgan.",
+      "a1": "Windows hamda to'g'ridan-to'g'ri Linux paketlari (.AppImage, .deb, .rpm) uchun ha — AlgoJava kodingizni haqiqiy lokal Java kompilyatorida (JDK 17 yoki 21 LTS tavsiya etiladi) ishlatadi. Agar Linuxda Snap Store (sudo snap install algojava) orqali o'rnatsangiz, Eclipse Temurin OpenJDK 21 ilovaning ichida tayyor keladi.",
       "q2": "AlgoJava internetsiz to'liq ishlaydimi?",
       "a2": "Ha. Barcha 320 ta masala, testlar, maslahatlar, yechimlar va SQLite progress bazasi ilova ichida saqlanadi. Internet faqat yangi versiyani tekshirishni xohlasangiz kerak bo'ladi.",
       "q3": "Windows SmartScreen noma'lum nashriyot haqida ogohlantirsa-chi?",
       "a3": "AlgoJava pullik tijorat Authenticode sertifikatiga ega bo'lmagan 100% bepul mustaqil loyiha bo'lgani uchun Windows birinchi ishga tushirishda tasdiq so'rashi mumkin. Yuklab olish sahifasida SHA256SUMS.txt orqali fayl haqiqiyligini tekshirishingiz mumkin.",
       "q4": "Linuxda qaysi paketni tanlagan ma'qul?",
-      "a4": "Ilova ichidan avtomatik yangilanish uchun .AppImage, Ubuntu/Debian/Mint uchun .deb, Fedora/RHEL/openSUSE uchun esa .rpm paketini tanlang.",
+      "a4": "Alohida JDK o'rnatmasdan tayyor OpenJDK 21 va avtomatik yangilanishlar uchun Snap Store (sudo snap install algojava) ni tanlang. Yoki .AppImage (istalgan distro), .deb (Ubuntu/Debian/Mint) va .rpm (Fedora/RHEL/openSUSE) paketlaridan foydalaning.",
       "q5": "Yangilanganimda yechgan masalalarim o'chib ketmaydimi?",
       "a5": "Yo'q. Progressingiz va sozlamalaringiz dastur faylidan alohida SQLite bazasi hamda settings.json da saqlanadi — masalan, v1.1.0 dan v1.2.0 ga o'tishda barcha natijalaringiz saqlanib qoladi."
     },
@@ -122,6 +126,8 @@
     "downloadBtn": "Yuklab olish",
     "windowsSection": "Windows (x86_64)",
     "linuxSection": "Linux (x86_64 / amd64)",
+    "snapStoreCardTitle": "Snap Store orqali o'rnatish (OpenJDK 21 ichida)",
+    "snapStoreCardDesc": "Ubuntu, Mint, Fedora, Debian va boshqa Linux tizimlarida eng tezkor usul — Eclipse Temurin JDK 21 va avtomatik Snap Store yangilanishlari bilan.",
     "linuxTipTitle": "Linux terminal buyruqlari",
     "verifyTitle": "Fayl yaxlitligini tekshirish (SHA-256)",
     "verifyBody": "O'rnatuvchini ishga tushirishdan oldin SHA256SUMS.txt bilan solishtirib tekshirishingiz mumkin.",
@@ -131,7 +137,7 @@
     "requirementsTitle": "Tizim talablari",
     "reqOsWin": "Windows 10 yoki Windows 11 (64-bit, WebView2 bilan)",
     "reqOsLinux": "Linux x86_64 (Ubuntu 22.04+, Fedora, Arch, Mint) WebKitGTK 4.1 bilan",
-    "reqJdk": "Lokal Java Development Kit (JDK 17+ yoki JDK 21 LTS tavsiya etiladi) — JDK qo'llanmasiga qarang",
+    "reqJdk": "Windows va to'g'ridan-to'g'ri Linux paketlari uchun JDK 17+ / 21 LTS (Linux Snap ichida OpenJDK 21 tayyor bor)",
     "reqDisk": "~120 MB bo'sh disk xotirasi va minimal RAM"
   },
   "jdkDocs": {
@@ -182,6 +188,7 @@
   "footer": {
     "tagline": "Windows va Linux uchun 100% oflayn Java va algoritmlar desktop studiyasi.",
     "product": "Mahsulot",
+    "snapStore": "Snap Store (Linux)",
     "resources": "Qo'llanmalar",
     "community": "Dylan Labs",
     "copyright": "© {{year}} Dylan Labs · Dilshod Fayzullayev (Dylan). Barcha skrinshotlar va o'quv tuzilmasi AlgoJava uchun tayyorlangan."

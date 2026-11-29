@@ -5,7 +5,7 @@
 ## Documentation & Pages
 
 - [Home](https://algojava.igris.uz/): Overview of features, 10-topic curriculum summary, and OS-aware desktop download.
-- [Download](https://algojava.igris.uz/download): Official Windows (`.exe` NSIS, `.msi`) and Linux (`.AppImage`, `.deb`, `.rpm`) installers, Ed25519 signatures, and SHA-256 verification.
+- [Download](https://algojava.igris.uz/download): Official Windows (`.exe` NSIS, `.msi`) and Linux (Snap Store at `https://snapcraft.io/algojava`, `.AppImage`, `.deb`, `.rpm`) installers, Ed25519 signatures, and SHA-256 verification.
 - [JDK Setup Guide](https://algojava.igris.uz/docs/jdk): Step-by-step instructions to install Java (JDK 17+ / 21 LTS) on Windows and Linux.
 - [Changelog](https://algojava.igris.uz/changelog): Version history and release highlights (`v1.0.0` through `v1.2.0`).
 - [Privacy Policy](https://algojava.igris.uz/privacy): Offline-first local execution guarantee with zero tracking cookies or telemetry.
@@ -13,6 +13,7 @@
 ## Official Releases & Community
 
 - [Live Release Metadata API](https://algojava.igris.uz/api/latest-release): Normalized JSON endpoint synced with the latest GitHub release.
+- [Snap Store (Linux)](https://snapcraft.io/algojava): Official Linux Snap package with bundled OpenJDK 21.
 - [GitHub Releases](https://github.com/cto-mindset/algojava-releases): Signed binary distributions and `SHA256SUMS.txt`.
 - [Bug Reports & Feature Requests](https://github.com/cto-mindset/algojava-releases/issues): Public issue tracker.
 - [Dylan Labs Telegram Channel](https://t.me/dylanlabs): Official announcements and release updates.

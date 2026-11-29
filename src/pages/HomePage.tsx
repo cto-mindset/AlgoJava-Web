@@ -18,6 +18,11 @@ import {
   IconSparkles,
   IconTerminal2,
 } from "@tabler/icons-react";
+import { CopyButton } from "@/components/shared/CopyButton";
+import {
+  SNAP_INSTALL_CMD,
+  SnapStoreBadge,
+} from "@/components/shared/SnapStoreBadge";
 import { TopicIcon } from "@/components/shared/TopicIcon";
 import { CURRICULUM_TOPICS } from "@/data/topics";
 import { useTranslation } from "@/lib/i18n";
@@ -173,6 +178,10 @@ export function HomePage() {
               <span>{t("home.ctaAllPlatforms")}</span>
               <IconArrowRight size={16} />
             </Link>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <SnapStoreBadge size="sm" />
           </div>
 
           <div className="mt-4">
@@ -446,71 +455,99 @@ export function HomePage() {
               )}
             </div>
           ) : (
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
-              {appImageAsset && (
-                <div className="algo-surface-elevated flex flex-col justify-between p-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
-                        {t("home.quickDownload.appImageTitle")}
-                      </h3>
-                      <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
-                        {t("common.recommended")}
-                      </span>
+            <div className="mt-7 space-y-4">
+              <div className="algo-surface-elevated flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                      {t("home.quickDownload.snapTitle")}
+                    </h3>
+                    <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                      {t("home.quickDownload.snapBadge")}
+                    </span>
+                  </div>
+                  <p className="max-w-xl text-sm text-[var(--text-secondary)]">
+                    {t("home.quickDownload.snapDesc")}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-input)] px-3 py-1.5">
+                    <code className="font-[family-name:var(--font-mono)] text-xs text-[var(--text-primary)]">
+                      {SNAP_INSTALL_CMD}
+                    </code>
+                    <CopyButton text={SNAP_INSTALL_CMD} />
+                  </div>
+                  <SnapStoreBadge size="sm" />
+                </div>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-3">
+                {appImageAsset && (
+                  <div className="algo-surface-elevated flex flex-col justify-between p-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                          {t("home.quickDownload.appImageTitle")}
+                        </h3>
+                        <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                          {t("common.recommended")}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                        {t("home.quickDownload.appImageDesc")}
+                      </p>
                     </div>
-                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                      {t("home.quickDownload.appImageDesc")}
-                    </p>
+                    <a
+                      href={appImageAsset.url}
+                      className="algo-cta-gradient mt-5 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-4 py-2 text-xs font-semibold"
+                    >
+                      <IconDownload size={14} />
+                      <span>{appImageAsset.name}</span>
+                    </a>
                   </div>
-                  <a
-                    href={appImageAsset.url}
-                    className="algo-cta-gradient mt-5 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-4 py-2 text-xs font-semibold"
-                  >
-                    <IconDownload size={14} />
-                    <span>{appImageAsset.name}</span>
-                  </a>
-                </div>
-              )}
+                )}
 
-              {debAsset && (
-                <div className="algo-surface-elevated flex flex-col justify-between p-5">
-                  <div>
-                    <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
-                      {t("home.quickDownload.debTitle")}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                      {t("home.quickDownload.debDesc")}
-                    </p>
+                {debAsset && (
+                  <div className="algo-surface-elevated flex flex-col justify-between p-5">
+                    <div>
+                      <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                        {t("home.quickDownload.debTitle")}
+                      </h3>
+                      <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                        {t("home.quickDownload.debDesc")}
+                      </p>
+                    </div>
+                    <a
+                      href={debAsset.url}
+                      className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+                    >
+                      <IconDownload size={14} />
+                      <span>{debAsset.name}</span>
+                    </a>
                   </div>
-                  <a
-                    href={debAsset.url}
-                    className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
-                  >
-                    <IconDownload size={14} />
-                    <span>{debAsset.name}</span>
-                  </a>
-                </div>
-              )}
+                )}
 
-              {rpmAsset && (
-                <div className="algo-surface-elevated flex flex-col justify-between p-5">
-                  <div>
-                    <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
-                      {t("home.quickDownload.rpmTitle")}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                      {t("home.quickDownload.rpmDesc")}
-                    </p>
+                {rpmAsset && (
+                  <div className="algo-surface-elevated flex flex-col justify-between p-5">
+                    <div>
+                      <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                        {t("home.quickDownload.rpmTitle")}
+                      </h3>
+                      <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                        {t("home.quickDownload.rpmDesc")}
+                      </p>
+                    </div>
+                    <a
+                      href={rpmAsset.url}
+                      className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+                    >
+                      <IconDownload size={14} />
+                      <span>{rpmAsset.name}</span>
+                    </a>
                   </div>
-                  <a
-                    href={rpmAsset.url}
-                    className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
-                  >
-                    <IconDownload size={14} />
-                    <span>{rpmAsset.name}</span>
-                  </a>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           )}
 
