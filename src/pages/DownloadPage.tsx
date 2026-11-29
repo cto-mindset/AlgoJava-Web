@@ -1,0 +1,326 @@
+import { Link } from "react-router";
+import {
+  IconBrandGithub,
+  IconBrandWindows,
+  IconCheck,
+  IconCoffee,
+  IconDownload,
+  IconFileCertificate,
+  IconShieldCheck,
+  IconTerminal2,
+} from "@tabler/icons-react";
+import { CodeBlock } from "@/components/shared/CodeBlock";
+import { useTranslation } from "@/lib/i18n";
+import { formatBytes, useLatestRelease } from "@/lib/releaseClient";
+import type { ReleaseAssetInfo } from "@/types/release";
+
+export function DownloadPage() {
+  const { language, t } = useTranslation();
+  const { release } = useLatestRelease();
+
+  const formattedDate = new Date(release.publishedAt).toLocaleDateString(
+    language === "uz" ? "uz-UZ" : "en-US",
+    { year: "numeric", month: "short", day: "numeric" }
+  );
+
+  const windowsAssets: Array<{
+    asset: ReleaseAssetInfo;
+    title: string;
+    desc: string;
+    recommended?: boolean;
+  }> = [];
+
+  if (release.assets["windows-nsis"]) {
+    windowsAssets.push({
+      asset: release.assets["windows-nsis"],
+      title: t("home.quickDownload.nsisTitle"),
+      desc: t("home.quickDownload.nsisDesc"),
+      recommended: true,
+    });
+  }
+  if (release.assets["windows-msi"]) {
+    windowsAssets.push({
+      asset: release.assets["windows-msi"],
+      title: t("home.quickDownload.msiTitle"),
+      desc: t("home.quickDownload.msiDesc"),
+    });
+  }
+
+  const linuxAssets: Array<{
+    asset: ReleaseAssetInfo;
+    title: string;
+    desc: string;
+    recommended?: boolean;
+  }> = [];
+
+  if (release.assets["linux-appimage"]) {
+    linuxAssets.push({
+      asset: release.assets["linux-appimage"],
+      title: t("home.quickDownload.appImageTitle"),
+      desc: t("home.quickDownload.appImageDesc"),
+      recommended: true,
+    });
+  }
+  if (release.assets["linux-deb"]) {
+    linuxAssets.push({
+      asset: release.assets["linux-deb"],
+      title: t("home.quickDownload.debTitle"),
+      desc: t("home.quickDownload.debDesc"),
+    });
+  }
+  if (release.assets["linux-rpm"]) {
+    linuxAssets.push({
+      asset: release.assets["linux-rpm"],
+      title: t("home.quickDownload.rpmTitle"),
+      desc: t("home.quickDownload.rpmDesc"),
+    });
+  }
+
+  const appImageName =
+    release.assets["linux-appimage"]?.name ?? `AlgoJava_${release.version}_amd64.AppImage`;
+  const debName =
+    release.assets["linux-deb"]?.name ?? `AlgoJava_${release.version}_amd64.deb`;
+  const rpmName =
+    release.assets["linux-rpm"]?.name ?? `AlgoJava-${release.version}-1.x86_64.rpm`;
+  const nsisName =
+    release.assets["windows-nsis"]?.name ?? `AlgoJava_${release.version}_x64-setup.exe`;
+
+  const linuxInstallCommands = `# AppImage (any distro)\nchmod +x ${appImageName}\n./${appImageName}\n\n# Debian / Ubuntu\nsudo apt install ./${debName}\n\n# Fedora / RHEL\nsudo dnf install ./${rpmName}`;
+
+  const winVerifyCmd = `Get-FileHash .\\${nsisName} -Algorithm SHA256\n# Compare with SHA256SUMS.txt`;
+  const linuxVerifyCmd = `sha256sum -c SHA256SUMS.txt --ignore-missing`;
+
+  return (
+    <div className="mx-auto max-w-[1100px] space-y-10 px-5 py-12">
+      {/* Header */}
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-8 md:flex-row md:items-end">
+        <div>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-light)]">
+              {release.tag}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-3 py-1 text-xs font-medium text-[var(--status-success)]">
+              <IconShieldCheck size={14} />
+              <span>
+                {release.source === "live"
+                  ? t("download.liveStatus")
+                  : t("download.fallbackStatus")}
+              </span>
+            </span>
+            <span className="text-xs text-[var(--text-muted)]">
+              {t("download.releasedOn", { date: formattedDate })}
+            </span>
+          </div>
+          <h1 className="font-[family-name:var(--font-sans)] text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+            {t("download.title")}
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
+            {t("download.subtitle")}
+          </p>
+        </div>
+
+        <a
+          href={release.releaseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+        >
+          <IconBrandGithub size={16} />
+          <span>{t("common.viewAllReleases")}</span>
+        </a>
+      </div>
+
+      {/* Windows Downloads */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2.5">
+          <IconBrandWindows size={22} className="text-[var(--status-info)]" />
+          <h2 className="font-[family-name:var(--font-sans)] text-xl font-bold text-[var(--text-primary)]">
+            {t("download.windowsSection")}
+          </h2>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {windowsAssets.map(({ asset, title, desc, recommended }) => {
+            const sizeLabel = formatBytes(asset.sizeBytes);
+            return (
+              <div
+                key={asset.kind}
+                className="algo-surface flex flex-col justify-between p-6"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                      {title}
+                    </h3>
+                    {recommended && (
+                      <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                        {t("common.recommended")}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {desc}
+                  </p>
+                </div>
+
+                <div className="mt-5 space-y-3 border-t border-[var(--border-subtle)] pt-4">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+                    <code className="truncate">{asset.name}</code>
+                    {sizeLabel && <span className="algo-tabular shrink-0">{sizeLabel}</span>}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={asset.url}
+                      className={`inline-flex items-center gap-2 rounded-[var(--radius-sm)] px-4 py-2 text-xs font-semibold ${
+                        recommended
+                          ? "algo-cta-gradient"
+                          : "border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                      }`}
+                    >
+                      <IconDownload size={15} />
+                      <span>{t("download.downloadBtn")}</span>
+                    </a>
+                    {asset.signatureUrl && (
+                      <a
+                        href={asset.signatureUrl}
+                        className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-default)] hover:text-[var(--text-primary)]"
+                      >
+                        <IconFileCertificate size={14} />
+                        <span>{t("common.signatureFile")}</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Linux Downloads */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2.5">
+          <IconTerminal2 size={22} className="text-[var(--accent-light)]" />
+          <h2 className="font-[family-name:var(--font-sans)] text-xl font-bold text-[var(--text-primary)]">
+            {t("download.linuxSection")}
+          </h2>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {linuxAssets.map(({ asset, title, desc, recommended }) => {
+            const sizeLabel = formatBytes(asset.sizeBytes);
+            return (
+              <div
+                key={asset.kind}
+                className="algo-surface flex flex-col justify-between p-5"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                      {title}
+                    </h3>
+                    {recommended && (
+                      <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                        {t("common.recommended")}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {desc}
+                  </p>
+                </div>
+
+                <div className="mt-5 space-y-3 border-t border-[var(--border-subtle)] pt-4">
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+                    <code className="truncate">{asset.name}</code>
+                    {sizeLabel && <span className="algo-tabular shrink-0">{sizeLabel}</span>}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={asset.url}
+                      className={`inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3.5 py-2 text-xs font-semibold ${
+                        recommended
+                          ? "algo-cta-gradient"
+                          : "border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                      }`}
+                    >
+                      <IconDownload size={14} />
+                      <span>{t("download.downloadBtn")}</span>
+                    </a>
+                    {asset.signatureUrl && (
+                      <a
+                        href={asset.signatureUrl}
+                        className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] px-2.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      >
+                        <IconFileCertificate size={14} />
+                        <span>.sig</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <CodeBlock label={t("download.linuxTipTitle")} code={linuxInstallCommands} />
+      </section>
+
+      {/* SHA-256 Verification */}
+      <section className="algo-surface space-y-5 p-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="font-[family-name:var(--font-sans)] text-xl font-bold text-[var(--text-primary)]">
+              {t("download.verifyTitle")}
+            </h2>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              {t("download.verifyBody")}
+            </p>
+          </div>
+          <a
+            href={release.checksumsUrl}
+            className="inline-flex shrink-0 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+          >
+            <IconFileCertificate size={15} className="text-[var(--accent-light)]" />
+            <span>{t("download.downloadChecksums")}</span>
+          </a>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <CodeBlock label={t("download.powershellCmdLabel")} code={winVerifyCmd} />
+          <CodeBlock label={t("download.bashCmdLabel")} code={linuxVerifyCmd} />
+        </div>
+      </section>
+
+      {/* System Requirements */}
+      <section className="algo-surface p-6">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="font-[family-name:var(--font-sans)] text-xl font-bold text-[var(--text-primary)]">
+            {t("download.requirementsTitle")}
+          </h2>
+          <Link
+            to="/docs/jdk"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-light)] hover:underline"
+          >
+            <IconCoffee size={15} />
+            <span>{t("nav.jdkGuide")}</span>
+          </Link>
+        </div>
+
+        <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
+          {[
+            t("download.reqOsWin"),
+            t("download.reqOsLinux"),
+            t("download.reqJdk"),
+            t("download.reqDisk"),
+          ].map((req) => (
+            <li key={req} className="flex items-start gap-2.5">
+              <IconCheck size={16} className="mt-0.5 shrink-0 text-[var(--status-success)]" />
+              <span>{req}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}

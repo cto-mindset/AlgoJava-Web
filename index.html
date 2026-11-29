@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AlgoJava — Offline-First Java &amp; Algorithms Desktop Studio</title>
+    <meta
+      name="description"
+      content="Master Java and algorithms locally with 320 curated problems, 10 topics, full English & Uzbek support, and zero cloud lag. Free for Windows and Linux."
+    />
+    <meta property="og:title" content="AlgoJava — Offline-First Java Desktop Studio" />
+    <meta
+      property="og:description"
+      content="Practice 320 Java algorithm problems completely offline with your own JDK. Available in English & Uzbek for Windows and Linux."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/algojava-dashboard.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("algojava-web-theme");
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.setAttribute("data-theme", theme);
+          }
+          var lang = localStorage.getItem("algojava-web-lang");
+          if (lang !== "uz" && lang !== "en") {
+            var nav = (navigator.language || "").toLowerCase();
+            lang = nav.startsWith("uz") ? "uz" : "en";
+          }
+          document.documentElement.setAttribute("lang", lang);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

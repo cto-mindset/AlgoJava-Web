@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+.wrangler/
+
+# TypeScript incremental cache
+*.tsbuildinfo
+
+# Local environment & logs
+.env
+.env.*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
