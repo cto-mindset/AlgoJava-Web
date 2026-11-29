@@ -1,0 +1,19 @@
+# AlgoJava
+
+> AlgoJava is a 100% free, offline-first Java and algorithms desktop studio for Windows and Linux built by Dilshod Fayzullayev (Dylan Labs). It offers 10 structured topics, 320 curated problems, 1,960 automated test cases, full English and Latin Uzbek localization, automatic standard Java imports, local JDK compilation, and Ed25519 signed updates with zero telemetry.
+
+## Documentation & Pages
+
+- [Home](https://algojava.igris.uz/): Overview of features, 10-topic curriculum summary, and OS-aware desktop download.
+- [Download](https://algojava.igris.uz/download): Official Windows (`.exe` NSIS, `.msi`) and Linux (`.AppImage`, `.deb`, `.rpm`) installers, Ed25519 signatures, and SHA-256 verification.
+- [JDK Setup Guide](https://algojava.igris.uz/docs/jdk): Step-by-step instructions to install Java (JDK 17+ / 21 LTS) on Windows and Linux.
+- [Changelog](https://algojava.igris.uz/changelog): Version history and release highlights (`v1.0.0` through `v1.2.0`).
+- [Privacy Policy](https://algojava.igris.uz/privacy): Offline-first local execution guarantee with zero tracking cookies or telemetry.
+
+## Official Releases & Community
+
+- [Live Release Metadata API](https://algojava.igris.uz/api/latest-release): Normalized JSON endpoint synced with the latest GitHub release.
+- [GitHub Releases](https://github.com/cto-mindset/algojava-releases): Signed binary distributions and `SHA256SUMS.txt`.
+- [Bug Reports & Feature Requests](https://github.com/cto-mindset/algojava-releases/issues): Public issue tracker.
+- [Dylan Labs Telegram Channel](https://t.me/dylanlabs): Official announcements and release updates.
+- [Dylan Labs Community](https://t.me/dylanlabs_community): Public feedback and discussion group.
