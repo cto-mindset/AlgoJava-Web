@@ -19,6 +19,7 @@ import {
   IconTerminal2,
 } from "@tabler/icons-react";
 import { CopyButton } from "@/components/shared/CopyButton";
+import { MicrosoftStoreBadge } from "@/components/shared/MicrosoftStoreBadge";
 import {
   SNAP_INSTALL_CMD,
   SnapStoreBadge,
@@ -181,6 +182,7 @@ export function HomePage() {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <MicrosoftStoreBadge size="sm" />
             <SnapStoreBadge size="sm" />
           </div>
 
@@ -398,61 +400,81 @@ export function HomePage() {
           </div>
 
           {downloadTab === "windows" ? (
-            <div className="mt-7 grid gap-4 md:grid-cols-2">
-              {nsisAsset && (
-                <div className="algo-surface-elevated flex flex-col justify-between p-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
-                        {t("home.quickDownload.nsisTitle")}
-                      </h3>
-                      <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
-                        {t("common.recommended")}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                      {t("home.quickDownload.nsisDesc")}
-                    </p>
-                  </div>
-                  <div className="mt-5 flex items-center justify-between gap-3">
-                    <code className="truncate text-xs text-[var(--text-muted)]">
-                      {nsisAsset.name}
-                    </code>
-                    <a
-                      href={nsisAsset.url}
-                      className="algo-cta-gradient inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] px-4 py-2 text-xs font-semibold"
-                    >
-                      <IconDownload size={14} />
-                      <span>{t("download.downloadBtn")}</span>
-                    </a>
-                  </div>
-                </div>
-              )}
-
-              {msiAsset && (
-                <div className="algo-surface-elevated flex flex-col justify-between p-5">
-                  <div>
+            <div className="mt-7 space-y-4">
+              <div className="algo-surface-elevated flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
-                      {t("home.quickDownload.msiTitle")}
+                      {t("home.quickDownload.msStoreTitle")}
                     </h3>
-                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                      {t("home.quickDownload.msiDesc")}
-                    </p>
+                    <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                      {t("home.quickDownload.msStoreBadge")}
+                    </span>
                   </div>
-                  <div className="mt-5 flex items-center justify-between gap-3">
-                    <code className="truncate text-xs text-[var(--text-muted)]">
-                      {msiAsset.name}
-                    </code>
-                    <a
-                      href={msiAsset.url}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
-                    >
-                      <IconDownload size={14} />
-                      <span>{t("download.downloadBtn")}</span>
-                    </a>
-                  </div>
+                  <p className="max-w-xl text-sm text-[var(--text-secondary)]">
+                    {t("home.quickDownload.msStoreDesc")}
+                  </p>
                 </div>
-              )}
+
+                <MicrosoftStoreBadge size="sm" />
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                {nsisAsset && (
+                  <div className="algo-surface-elevated flex flex-col justify-between p-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                          {t("home.quickDownload.nsisTitle")}
+                        </h3>
+                        <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                          {t("common.recommended")}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                        {t("home.quickDownload.nsisDesc")}
+                      </p>
+                    </div>
+                    <div className="mt-5 flex items-center justify-between gap-3">
+                      <code className="truncate text-xs text-[var(--text-muted)]">
+                        {nsisAsset.name}
+                      </code>
+                      <a
+                        href={nsisAsset.url}
+                        className="algo-cta-gradient inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] px-4 py-2 text-xs font-semibold"
+                      >
+                        <IconDownload size={14} />
+                        <span>{t("download.downloadBtn")}</span>
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {msiAsset && (
+                  <div className="algo-surface-elevated flex flex-col justify-between p-5">
+                    <div>
+                      <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                        {t("home.quickDownload.msiTitle")}
+                      </h3>
+                      <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                        {t("home.quickDownload.msiDesc")}
+                      </p>
+                    </div>
+                    <div className="mt-5 flex items-center justify-between gap-3">
+                      <code className="truncate text-xs text-[var(--text-muted)]">
+                        {msiAsset.name}
+                      </code>
+                      <a
+                        href={msiAsset.url}
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+                      >
+                        <IconDownload size={14} />
+                        <span>{t("download.downloadBtn")}</span>
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           ) : (
             <div className="mt-7 space-y-4">

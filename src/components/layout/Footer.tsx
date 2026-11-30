@@ -54,6 +54,16 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href="https://apps.microsoft.com/detail/9N59HT283LZH"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-[var(--text-primary)]"
+                >
+                  {t("footer.microsoftStore")}
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://snapcraft.io/algojava"
                   target="_blank"
                   rel="noopener noreferrer"

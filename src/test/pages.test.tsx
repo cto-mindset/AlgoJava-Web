@@ -49,6 +49,11 @@ describe("AlgoJava website pages", () => {
       "src",
       "https://snapcraft.io/en/dark/install.svg"
     );
+    const msImg = screen.getAllByAltText("Download from Microsoft Store")[0];
+    expect(msImg).toHaveAttribute(
+      "src",
+      "https://get.microsoft.com/images/en-us%20dark.svg"
+    );
 
     const themeBtn = screen.getByRole("button", {
       name: /Rang mavzusini almashtirish/i,
@@ -58,6 +63,10 @@ describe("AlgoJava website pages", () => {
     expect(snapImg).toHaveAttribute(
       "src",
       "https://snapcraft.io/en/light/install.svg"
+    );
+    expect(msImg).toHaveAttribute(
+      "src",
+      "https://get.microsoft.com/images/en-us%20light.svg"
     );
   });
 
@@ -71,6 +80,13 @@ describe("AlgoJava website pages", () => {
     expect(screen.getByText("AlgoJava_1.2.0_x64-setup.exe")).toBeInTheDocument();
     expect(screen.getByText("AlgoJava_1.2.0_amd64.AppImage")).toBeInTheDocument();
     expect(screen.getByText("sudo snap install algojava")).toBeInTheDocument();
+    const msLinks = screen.getAllByRole("link", {
+      name: /Download from Microsoft Store/i,
+    });
+    expect(msLinks[0]).toHaveAttribute(
+      "href",
+      "https://apps.microsoft.com/detail/9N59HT283LZH"
+    );
     const snapLinks = screen.getAllByRole("link", {
       name: /Get it from the Snap Store/i,
     });

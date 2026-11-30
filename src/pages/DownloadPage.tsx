@@ -11,6 +11,7 @@ import {
 } from "@tabler/icons-react";
 import { CodeBlock } from "@/components/shared/CodeBlock";
 import { CopyButton } from "@/components/shared/CopyButton";
+import { MicrosoftStoreBadge } from "@/components/shared/MicrosoftStoreBadge";
 import {
   SNAP_INSTALL_CMD,
   SnapStoreBadge,
@@ -142,6 +143,24 @@ export function DownloadPage() {
           <h2 className="font-[family-name:var(--font-sans)] text-xl font-bold text-[var(--text-primary)]">
             {t("download.windowsSection")}
           </h2>
+        </div>
+
+        <div className="algo-surface flex flex-col justify-between gap-4 p-6 md:flex-row md:items-center">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                {t("download.msStoreCardTitle")}
+              </h3>
+              <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                {t("home.quickDownload.msStoreBadge")}
+              </span>
+            </div>
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              {t("download.msStoreCardDesc")}
+            </p>
+          </div>
+
+          <MicrosoftStoreBadge />
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
