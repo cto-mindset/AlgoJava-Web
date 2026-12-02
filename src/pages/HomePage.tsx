@@ -218,7 +218,7 @@ export function HomePage() {
         <div className="relative z-10 mx-auto mt-12 max-w-5xl">
           <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-2 shadow-[var(--shadow-lg)]">
             <img
-              src="/images/algojava-dashboard.jpg"
+              src="/images/project_image.png"
               alt={t("home.screenshotAlt")}
               className="w-full rounded-[calc(var(--radius-xl)-6px)] object-cover"
             />
