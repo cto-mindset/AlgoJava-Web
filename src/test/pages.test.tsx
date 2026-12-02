@@ -68,17 +68,26 @@ describe("AlgoJava website pages", () => {
       "src",
       "https://get.microsoft.com/images/en-us%20light.svg"
     );
+
+    fireEvent.click(screen.getByRole("tab", { name: /macOS/i }));
+    expect(
+      screen.getByText("xattr -cr /Applications/AlgoJava.app")
+    ).toBeInTheDocument();
   });
 
-  it("renders DownloadPage with Windows, Linux, and SHA-256 verification sections", async () => {
+  it("renders DownloadPage with Windows, Linux, macOS ad-hoc guide, and SHA-256 verification", async () => {
     window.localStorage.setItem("algojava-web-lang", "en");
     renderAppAt("/download");
 
     expect(
       await screen.findByRole("heading", { name: "Download AlgoJava" })
     ).toBeInTheDocument();
-    expect(screen.getByText("AlgoJava_1.2.0_x64-setup.exe")).toBeInTheDocument();
-    expect(screen.getByText("AlgoJava_1.2.0_amd64.AppImage")).toBeInTheDocument();
+    expect(screen.getByText("AlgoJava_1.3.0_x64-setup.exe")).toBeInTheDocument();
+    expect(screen.getByText("AlgoJava_1.3.0_amd64.AppImage")).toBeInTheDocument();
+    expect(screen.getByText("AlgoJava_1.3.0_universal.dmg")).toBeInTheDocument();
+    expect(
+      screen.getByText("xattr -cr /Applications/AlgoJava.app")
+    ).toBeInTheDocument();
     expect(screen.getByText("sudo snap install algojava")).toBeInTheDocument();
     const msLinks = screen.getAllByRole("link", {
       name: /Download from Microsoft Store/i,
@@ -102,13 +111,15 @@ describe("AlgoJava website pages", () => {
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: /Linux Setup/i }));
     expect(screen.getByText(/openjdk-21-jdk/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /macOS Setup/i }));
+    expect(screen.getByText(/brew install --cask temurin@21/i)).toBeInTheDocument();
     unmount();
 
     const cl = renderAppAt("/changelog");
     expect(
       await screen.findByRole("heading", { name: "Release Changelog" })
     ).toBeInTheDocument();
-    expect(screen.getByText("v1.2.0")).toBeInTheDocument();
+    expect(screen.getByText("v1.3.0")).toBeInTheDocument();
     cl.unmount();
 
     renderAppAt("/privacy");

@@ -1,13 +1,13 @@
 # AlgoJava
 
-> AlgoJava is a 100% free, offline-first Java and algorithms desktop studio for Windows and Linux built by Dilshod Fayzullayev (Dylan Labs). It offers 10 structured topics, 320 curated problems, 1,960 automated test cases, full English and Latin Uzbek localization, automatic standard Java imports, local JDK compilation, and Ed25519 signed updates with zero telemetry.
+> AlgoJava is a 100% free, offline-first Java and algorithms desktop studio for Windows, Linux, and macOS built by Dilshod Fayzullayev (Dylan Labs). It offers 10 structured topics, 320 curated problems, 1,960 automated test cases, 1-Click Eclipse Temurin 21 LTS setup, safe Java auto-formatting, Daily Challenge & Spaced Repetition, full English and Latin Uzbek localization, automatic standard Java imports, local JDK compilation, and Ed25519 signed updates with zero telemetry.
 
 ## Documentation & Pages
 
 - [Home](https://algojava.igris.uz/): Overview of features, 10-topic curriculum summary, and OS-aware desktop download.
-- [Download](https://algojava.igris.uz/download): Official Windows (Microsoft Store at `https://apps.microsoft.com/detail/9N59HT283LZH`, `.exe` NSIS, `.msi`) and Linux (Snap Store at `https://snapcraft.io/algojava`, `.AppImage`, `.deb`, `.rpm`) installers, Ed25519 signatures, and SHA-256 verification.
-- [JDK Setup Guide](https://algojava.igris.uz/docs/jdk): Step-by-step instructions to install Java (JDK 17+ / 21 LTS) on Windows and Linux.
-- [Changelog](https://algojava.igris.uz/changelog): Version history and release highlights (`v1.0.0` through `v1.2.0`).
+- [Download](https://algojava.igris.uz/download): Official Windows (Microsoft Store at `https://apps.microsoft.com/detail/9N59HT283LZH`, `.exe` NSIS, `.msi`), Linux (Snap Store at `https://snapcraft.io/algojava`, `.AppImage`, `.deb`, `.rpm`), and macOS (Universal `.dmg` for Apple Silicon & Intel, ad-hoc signed with `xattr -cr /Applications/AlgoJava.app` Gatekeeper instructions) installers, Ed25519 signatures, and SHA-256 verification.
+- [JDK Setup Guide](https://algojava.igris.uz/docs/jdk): Step-by-step instructions for 1-Click Temurin 21 LTS setup inside AlgoJava or manual JDK 17+ / 21 LTS installation on Windows, Linux, and macOS.
+- [Changelog](https://algojava.igris.uz/changelog): Version history and release highlights (`v1.0.0` through `v1.3.0`).
 - [Privacy Policy](https://algojava.igris.uz/privacy): Offline-first local execution guarantee with zero tracking cookies or telemetry.
 
 ## Official Releases & Community

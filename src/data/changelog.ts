@@ -16,6 +16,35 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "1.3.0",
+    tag: "v1.3.0",
+    date: "2026-12-02",
+    channel: "stable",
+    releaseUrl: "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.3.0",
+    en: {
+      summary:
+        "1-Click Eclipse Temurin 21 LTS setup, safe Java Auto-Formatter, Daily Challenge & Spaced Repetition, Interview Timer, Carbon-Obsidian UI refresh, and Universal macOS builds.",
+      highlights: [
+        "1-Click Local JDK Setup: Download, SHA-256 verify, extract, and configure Eclipse Temurin 21 LTS directly inside Settings → Java Runtime (with live progress, Cancel, Remove, and safe archive cleanup).",
+        "Token-Aware Java Auto-Formatter: Format on Run/Submit (toggleable in Settings) or anytime via Ctrl+Shift+F while preserving strings, text blocks, and comments verbatim.",
+        "Daily Challenge, Spaced Repetition Review Queue & Interview Countdown Timer (15m/30m/45m) powered directly by your local SQLite attempt history.",
+        "Carbon-Obsidian Dark Mode (#090a0f), redesigned Sidebar with Studio Dock (Ctrl+B / Alt+1), creative startup splash screen, disabled Ctrl+P print dialog, and 4 new bundled fonts (Urbanist, Space Mono, Inconsolata, Source Code Pro).",
+        "Universal macOS Desktop Builds (Apple Silicon M1–M4 & Intel .dmg, ad-hoc signed with Terminal xattr -cr first-launch support) and standalone Proprietary Freeware LICENSE.",
+      ],
+    },
+    uz: {
+      summary:
+        "1 bosishda Eclipse Temurin 21 LTS o'rnatish, xavfsiz Java Auto-Formatter, Kunlik masala va Spaced Repetition, Intervyu taymeri, Carbon-Obsidian dizayn va Universal macOS versiyasi.",
+      highlights: [
+        "1 bosishda Lokal JDK o'rnatish: Sozlamalar → Java Runtime bo'limidan Eclipse Temurin 21 LTS ni SHA-256 tekshiruvi bilan avtomatik yuklab olish va sozlash (jonli progress, Bekor qilish va O'chirish bilan).",
+        "Xavfsiz Java Auto-Formatter: Run/Submit vaqtida (Sozlamalarda o'chirib-yoqiladi) yoki Ctrl+Shift+F orqali matn va izohlarga tegmasdan kodni tartibga keltirish.",
+        "Kunlik masala (Daily Challenge), Takrorlash navbati (Spaced Repetition) va Masala yechish sahifasida 15/30/45 daqiqalik Intervyu taymeri.",
+        "Carbon-Obsidian qorong'i mavzu (#090a0f), Studio Dock li yangi Sidebar (Ctrl+B / Alt+1), kreativ Splash Screen, Ctrl+P chop etish oynasini o'chirish va 4 ta yangi shrift (Urbanist, Space Mono, Inconsolata, Source Code Pro).",
+        "Universal macOS buildlari (Apple Silicon M1–M4 va Intel uchun ad-hoc imzolangan .dmg + birinchi ishga tushirish uchun xattr -cr qo'llanmasi) hamda mustaqil LICENSE hujjati.",
+      ],
+    },
+  },
+  {
     version: "1.2.0",
     tag: "v1.2.0",
     date: "2026-11-29",

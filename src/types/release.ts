@@ -6,6 +6,7 @@ export type PlatformKind =
   | "linux-appimage"
   | "linux-deb"
   | "linux-rpm"
+  | "macos-dmg"
   | "checksums";
 
 export interface ReleaseAssetInfo {

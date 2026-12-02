@@ -1,10 +1,13 @@
 import { Link } from "react-router";
 import {
+  IconAlertTriangle,
+  IconBrandApple,
   IconBrandGithub,
   IconBrandWindows,
   IconCheck,
   IconCoffee,
   IconDownload,
+  IconExternalLink,
   IconFileCertificate,
   IconShieldCheck,
   IconTerminal2,
@@ -19,6 +22,8 @@ import {
 import { useTranslation } from "@/lib/i18n";
 import { formatBytes, useLatestRelease } from "@/lib/releaseClient";
 import type { ReleaseAssetInfo } from "@/types/release";
+
+const MAC_XATTR_CMD = "xattr -cr /Applications/AlgoJava.app";
 
 export function DownloadPage() {
   const { language, t } = useTranslation();
@@ -94,7 +99,9 @@ export function DownloadPage() {
   const linuxInstallCommands = `# Snap Store (includes OpenJDK 21)\n${SNAP_INSTALL_CMD}\n\n# AppImage (any distro)\nchmod +x ${appImageName}\n./${appImageName}\n\n# Debian / Ubuntu\nsudo apt install ./${debName}\n\n# Fedora / RHEL\nsudo dnf install ./${rpmName}`;
 
   const winVerifyCmd = `Get-FileHash .\\${nsisName} -Algorithm SHA256\n# Compare with SHA256SUMS.txt`;
-  const linuxVerifyCmd = `sha256sum -c SHA256SUMS.txt --ignore-missing`;
+  const linuxVerifyCmd = `# Linux\nsha256sum -c SHA256SUMS.txt --ignore-missing\n\n# macOS\nshasum -a 256 -c SHA256SUMS.txt --ignore-missing`;
+  const macDmgAsset = release.assets["macos-dmg"];
+  const macDmgSizeLabel = macDmgAsset ? formatBytes(macDmgAsset.sizeBytes) : null;
 
   return (
     <div className="mx-auto max-w-[1100px] space-y-10 px-5 py-12">
@@ -316,6 +323,96 @@ export function DownloadPage() {
         <CodeBlock label={t("download.linuxTipTitle")} code={linuxInstallCommands} />
       </section>
 
+      {/* macOS Downloads */}
+      <section id="macos" className="space-y-4">
+        <div className="flex items-center gap-2.5">
+          <IconBrandApple size={22} className="text-[var(--text-primary)]" />
+          <h2 className="font-[family-name:var(--font-sans)] text-xl font-bold text-[var(--text-primary)]">
+            {t("download.macosSection")}
+          </h2>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="algo-surface flex flex-col justify-between p-6">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                  {t("home.quickDownload.macDmgTitle")}
+                </h3>
+                <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                  {t("home.quickDownload.macDmgBadge")}
+                </span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {macDmgAsset
+                  ? t("home.quickDownload.macDmgDesc")
+                  : t("download.macFallbackDesc")}
+              </p>
+            </div>
+
+            <div className="mt-5 space-y-3 border-t border-[var(--border-subtle)] pt-4">
+              {macDmgAsset ? (
+                <>
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+                    <code className="truncate">{macDmgAsset.name}</code>
+                    {macDmgSizeLabel && (
+                      <span className="algo-tabular shrink-0">{macDmgSizeLabel}</span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={macDmgAsset.url}
+                      className="algo-cta-gradient inline-flex items-center gap-2 rounded-[var(--radius-sm)] px-4 py-2 text-xs font-semibold"
+                    >
+                      <IconDownload size={15} />
+                      <span>{t("download.downloadBtn")}</span>
+                    </a>
+                  </div>
+                </>
+              ) : (
+                <a
+                  href={release.releaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+                >
+                  <IconExternalLink size={15} />
+                  <span>{t("download.macFallbackBtn")}</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="algo-surface flex flex-col justify-between border-[var(--status-warning-border)] p-6">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <IconAlertTriangle size={18} className="text-[var(--status-warning)]" />
+                  <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                    {t("download.macAdhocTitle")}
+                  </h3>
+                </div>
+                <span className="rounded-full border border-[var(--status-warning-border)] bg-[var(--status-warning-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-warning)]">
+                  {t("download.macAdhocBadge")}
+                </span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t("download.macAdhocBody")}
+              </p>
+              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <li>{t("download.macAdhocStep1")}</li>
+                <li>{t("download.macAdhocStep2")}</li>
+                <li>{t("download.macAdhocStep3")}</li>
+              </ul>
+            </div>
+
+            <div className="mt-4">
+              <CodeBlock label={t("download.macAdhocCmdLabel")} code={MAC_XATTR_CMD} />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SHA-256 Verification */}
       <section className="algo-surface space-y-5 p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -361,6 +458,7 @@ export function DownloadPage() {
           {[
             t("download.reqOsWin"),
             t("download.reqOsLinux"),
+            t("download.reqOsMac"),
             t("download.reqJdk"),
             t("download.reqDisk"),
           ].map((req) => (

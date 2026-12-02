@@ -25,6 +25,7 @@ function classifyAssetKind(name: string): PlatformKind | null {
   if (name.endsWith(".AppImage")) return "linux-appimage";
   if (name.endsWith(".deb")) return "linux-deb";
   if (name.endsWith(".rpm")) return "linux-rpm";
+  if (name.endsWith(".dmg")) return "macos-dmg";
   if (name === "SHA256SUMS.txt") return "checksums";
   return null;
 }

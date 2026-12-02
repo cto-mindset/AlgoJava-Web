@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  IconBrandApple,
   IconBrandWindows,
   IconCheck,
   IconCoffee,
@@ -12,7 +13,7 @@ import { useTranslation } from "@/lib/i18n";
 
 export function JdkDocsPage() {
   const { t } = useTranslation();
-  const [osTab, setOsTab] = useState<"windows" | "linux">("windows");
+  const [osTab, setOsTab] = useState<"windows" | "linux" | "macos">("windows");
 
   return (
     <div className="mx-auto max-w-[920px] space-y-8 px-5 py-12">
@@ -83,6 +84,20 @@ export function JdkDocsPage() {
             <IconTerminal2 size={16} />
             <span>{t("jdkDocs.linuxTab")}</span>
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={osTab === "macos"}
+            onClick={() => setOsTab("macos")}
+            className={`inline-flex items-center gap-2 rounded-[6px] px-4 py-2 text-xs font-semibold transition ${
+              osTab === "macos"
+                ? "bg-[var(--accent-soft)] text-[var(--accent-light)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <IconBrandApple size={16} />
+            <span>{t("jdkDocs.macTab")}</span>
+          </button>
         </div>
 
         {osTab === "windows" ? (
@@ -109,7 +124,7 @@ export function JdkDocsPage() {
               </p>
             </div>
           </div>
-        ) : (
+        ) : osTab === "linux" ? (
           <div className="space-y-5">
             <div className="space-y-2">
               <h3 className="font-[family-name:var(--font-sans)] text-sm font-semibold text-[var(--text-primary)]">
@@ -134,6 +149,37 @@ export function JdkDocsPage() {
                 {t("jdkDocs.linuxStep3Title")}
               </h3>
               <CodeBlock label="Arch Linux" code="sudo pacman -S jdk21-openjdk" />
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                {t("jdkDocs.macStep1Title")}
+              </h3>
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t("jdkDocs.macStep1Desc")}
+              </p>
+            </div>
+            <div className="space-y-2.5 border-t border-[var(--border-subtle)] pt-5">
+              <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                {t("jdkDocs.macStep2Title")}
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)]">
+                {t("jdkDocs.macStep2Desc")}
+              </p>
+              <CodeBlock
+                label="macOS Terminal (Homebrew)"
+                code="brew install --cask temurin@21"
+              />
+            </div>
+            <div className="space-y-2 border-t border-[var(--border-subtle)] pt-5">
+              <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                {t("jdkDocs.macStep3Title")}
+              </h3>
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                {t("jdkDocs.macStep3Desc")}
+              </p>
             </div>
           </div>
         )}

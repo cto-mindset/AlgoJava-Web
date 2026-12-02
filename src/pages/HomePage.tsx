@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import {
+  IconAlertTriangle,
   IconArrowRight,
   IconBolt,
   IconBook,
+  IconBrandApple,
   IconBrandGithub,
   IconBrandTelegram,
   IconBrandWindows,
@@ -30,18 +32,29 @@ import { useTranslation } from "@/lib/i18n";
 import { detectClientOs } from "@/lib/osDetect";
 import { formatBytes, useLatestRelease } from "@/lib/releaseClient";
 
+const MAC_XATTR_CMD = "xattr -cr /Applications/AlgoJava.app";
+
 export function HomePage() {
   const { language, t } = useTranslation();
   const { release } = useLatestRelease();
   const clientOs = useMemo(() => detectClientOs(), []);
-  const [downloadTab, setDownloadTab] = useState<"windows" | "linux">(
-    clientOs === "linux" ? "linux" : "windows"
+  const [downloadTab, setDownloadTab] = useState<"windows" | "linux" | "macos">(
+    clientOs === "macos" ? "macos" : clientOs === "linux" ? "linux" : "windows"
   );
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const primaryDownload = useMemo(() => {
     const nsis = release.assets["windows-nsis"];
     const appImage = release.assets["linux-appimage"];
+    const macDmg = release.assets["macos-dmg"];
+    if (clientOs === "macos" && macDmg) {
+      return {
+        label: t("home.ctaDownloadMacos"),
+        href: macDmg.url,
+        meta: formatBytes(macDmg.sizeBytes) ?? ".dmg",
+        icon: "macos" as const,
+      };
+    }
     if (clientOs === "linux" && appImage) {
       return {
         label: t("home.ctaDownloadLinux"),
@@ -111,6 +124,7 @@ export function HomePage() {
     { q: t("home.faq.q3"), a: t("home.faq.a3") },
     { q: t("home.faq.q4"), a: t("home.faq.a4") },
     { q: t("home.faq.q5"), a: t("home.faq.a5") },
+    { q: t("home.faq.q6"), a: t("home.faq.a6") },
   ];
 
   const nsisAsset = release.assets["windows-nsis"];
@@ -118,6 +132,7 @@ export function HomePage() {
   const appImageAsset = release.assets["linux-appimage"];
   const debAsset = release.assets["linux-deb"];
   const rpmAsset = release.assets["linux-rpm"];
+  const macDmgAsset = release.assets["macos-dmg"];
 
   return (
     <div className="algo-hero-backdrop relative overflow-hidden">
@@ -163,6 +178,8 @@ export function HomePage() {
                 <IconBrandWindows size={19} />
               ) : primaryDownload.icon === "linux" ? (
                 <IconTerminal2 size={19} />
+              ) : primaryDownload.icon === "macos" ? (
+                <IconBrandApple size={19} />
               ) : (
                 <IconDownload size={19} />
               )}
@@ -396,6 +413,20 @@ export function HomePage() {
                 <IconTerminal2 size={16} />
                 <span>{t("common.linux")}</span>
               </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={downloadTab === "macos"}
+                onClick={() => setDownloadTab("macos")}
+                className={`inline-flex items-center gap-2 rounded-[6px] px-4 py-2 text-xs font-semibold transition ${
+                  downloadTab === "macos"
+                    ? "bg-[var(--accent-soft)] text-[var(--accent-light)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <IconBrandApple size={16} />
+                <span>{t("common.macos")}</span>
+              </button>
             </div>
           </div>
 
@@ -476,7 +507,7 @@ export function HomePage() {
                 )}
               </div>
             </div>
-          ) : (
+          ) : downloadTab === "linux" ? (
             <div className="mt-7 space-y-4">
               <div className="algo-surface-elevated flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center">
                 <div className="space-y-1.5">
@@ -569,6 +600,75 @@ export function HomePage() {
                     </a>
                   </div>
                 )}
+              </div>
+            </div>
+          ) : (
+            <div className="mt-7 space-y-4">
+              <div className="algo-surface-elevated flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-[family-name:var(--font-sans)] text-base font-semibold text-[var(--text-primary)]">
+                      {t("home.quickDownload.macDmgTitle")}
+                    </h3>
+                    <span className="rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--status-success)]">
+                      {t("home.quickDownload.macDmgBadge")}
+                    </span>
+                  </div>
+                  <p className="max-w-xl text-sm text-[var(--text-secondary)]">
+                    {t("home.quickDownload.macDmgDesc")}
+                  </p>
+                </div>
+
+                {macDmgAsset ? (
+                  <a
+                    href={macDmgAsset.url}
+                    className="algo-cta-gradient inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-4 py-2.5 text-xs font-semibold"
+                  >
+                    <IconDownload size={14} />
+                    <span>{macDmgAsset.name}</span>
+                  </a>
+                ) : (
+                  <a
+                    href={release.releaseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
+                  >
+                    <IconDownload size={14} />
+                    <span>{t("home.quickDownload.macFallbackBtn")}</span>
+                  </a>
+                )}
+              </div>
+
+              <div className="algo-surface-elevated flex flex-col justify-between gap-4 border-[var(--status-warning-border)] p-5 md:flex-row md:items-center">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <IconAlertTriangle size={16} className="text-[var(--status-warning)]" />
+                    <h3 className="font-[family-name:var(--font-sans)] text-sm font-semibold text-[var(--text-primary)]">
+                      {t("home.quickDownload.macAdhocTitle")}
+                    </h3>
+                    <span className="rounded-full border border-[var(--status-warning-border)] bg-[var(--status-warning-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-warning)]">
+                      {t("home.quickDownload.macAdhocBadge")}
+                    </span>
+                  </div>
+                  <p className="max-w-xl text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {t("home.quickDownload.macAdhocDesc")}
+                  </p>
+                  <Link
+                    to="/download#macos"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-light)] hover:underline"
+                  >
+                    <span>{t("home.quickDownload.macAdhocLink")}</span>
+                    <IconArrowRight size={13} />
+                  </Link>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-input)] px-3 py-2">
+                  <code className="font-[family-name:var(--font-mono)] text-xs text-[var(--text-primary)]">
+                    {MAC_XATTR_CMD}
+                  </code>
+                  <CopyButton text={MAC_XATTR_CMD} />
+                </div>
               </div>
             </div>
           )}

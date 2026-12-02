@@ -7,7 +7,7 @@ import {
 } from "@/lib/releaseClient";
 
 describe("Release metadata normalizer & client", () => {
-  it("normalizes GitHub release assets across Windows and Linux platforms", () => {
+  it("normalizes GitHub release assets across Windows, Linux, and macOS platforms", () => {
     const normalized = normalizeGitHubRelease({
       tag_name: "v1.3.0",
       published_at: "2026-12-01T10:00:00Z",
@@ -44,6 +44,12 @@ describe("Release metadata normalizer & client", () => {
             "https://github.com/cto-mindset/algojava-releases/releases/download/v1.3.0/AlgoJava-1.3.0-1.x86_64.rpm",
         },
         {
+          name: "AlgoJava_1.3.0_universal.dmg",
+          size: 24_500_000,
+          browser_download_url:
+            "https://github.com/cto-mindset/algojava-releases/releases/download/v1.3.0/AlgoJava_1.3.0_universal.dmg",
+        },
+        {
           name: "SHA256SUMS.txt",
           size: 640,
           browser_download_url:
@@ -60,10 +66,13 @@ describe("Release metadata normalizer & client", () => {
     );
     expect(normalized.assets["linux-deb"]?.url).toContain(".deb");
     expect(normalized.assets["linux-rpm"]?.url).toContain(".rpm");
+    expect(normalized.assets["macos-dmg"]?.name).toBe(
+      "AlgoJava_1.3.0_universal.dmg"
+    );
     expect(formatBytes(12_582_912)).toBe("12.0 MB");
   });
 
-  it("falls back cleanly to static verified v1.2.0 metadata when offline", async () => {
+  it("falls back cleanly to static verified v1.3.0 metadata when offline", async () => {
     const spy = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Offline"));
     try {
       const release = await fetchLatestRelease();
