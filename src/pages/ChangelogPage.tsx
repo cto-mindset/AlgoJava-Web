@@ -1,23 +1,36 @@
-import { IconExternalLink, IconSparkles } from "@tabler/icons-react";
-import { CHANGELOG_ENTRIES } from "@/data/changelog";
+import { IconExternalLink, IconRefresh, IconSparkles } from "@tabler/icons-react";
 import { useTranslation } from "@/lib/i18n";
+import { useChangelogReleases } from "@/lib/releaseClient";
 
 export function ChangelogPage() {
   const { language, t } = useTranslation();
+  const { entries, syncedLive } = useChangelogReleases(
+    t("changelog.fallbackSummary"),
+    t("changelog.fallbackSummary")
+  );
 
   return (
     <div className="mx-auto max-w-[920px] space-y-8 px-5 py-12">
-      <div>
-        <h1 className="font-[family-name:var(--font-sans)] text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
-          {t("changelog.title")}
-        </h1>
-        <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
-          {t("changelog.subtitle")}
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-[family-name:var(--font-sans)] text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+            {t("changelog.title")}
+          </h1>
+          <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
+            {t("changelog.subtitle")}
+          </p>
+        </div>
+
+        {syncedLive && (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--status-success-border)] bg-[var(--status-success-soft)] px-3 py-1 text-xs font-semibold text-[var(--status-success)]">
+            <IconRefresh size={13} />
+            <span>{t("changelog.liveSynced")}</span>
+          </span>
+        )}
       </div>
 
       <div className="space-y-6">
-        {CHANGELOG_ENTRIES.map((entry, idx) => {
+        {entries.map((entry, idx) => {
           const copy = language === "uz" ? entry.uz : entry.en;
           return (
             <article key={entry.version} className="algo-surface p-6 sm:p-8">
@@ -36,6 +49,11 @@ export function ChangelogPage() {
                     {idx === 0 && <IconSparkles size={12} />}
                     <span>{t("changelog.stableBadge")}</span>
                   </span>
+                  {entry.source === "live" && (
+                    <span className="inline-flex items-center rounded-full border border-[var(--status-info-border)] bg-[var(--status-info-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--status-info)]">
+                      {t("changelog.liveBadge")}
+                    </span>
+                  )}
                   <span className="text-xs text-[var(--text-muted)]">
                     {entry.date}
                   </span>

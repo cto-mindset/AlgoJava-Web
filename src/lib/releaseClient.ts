@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { ChangelogEntry } from "@/data/changelog";
+import { CHANGELOG_ENTRIES } from "@/data/changelog";
 import { FALLBACK_RELEASE } from "@/data/fallbackRelease";
 import type {
   NormalizedRelease,
   PlatformKind,
   ReleaseAssetInfo,
+  RemoteReleaseSummary,
 } from "@/types/release";
 
 export interface GitHubReleaseAssetPayload {
@@ -168,4 +171,278 @@ export function useLatestRelease(): {
   }, []);
 
   return { release, loading };
+}
+
+export interface GitHubReleaseListItem {
+  tag_name: string;
+  name?: string;
+  body?: string;
+  published_at?: string;
+  html_url?: string;
+  draft?: boolean;
+  prerelease?: boolean;
+}
+
+export interface MergedChangelogItem extends ChangelogEntry {
+  source: "curated" | "live";
+}
+
+function classifyChannel(
+  version: string,
+  prerelease?: boolean
+): "stable" | "alpha" | "beta" {
+  const lower = version.toLowerCase();
+  if (lower.includes("-alpha")) return "alpha";
+  if (lower.includes("-beta")) return "beta";
+  if (prerelease) return "beta";
+  return "stable";
+}
+
+export function normalizeGitHubReleasesList(
+  items: readonly GitHubReleaseListItem[]
+): RemoteReleaseSummary[] {
+  const out: RemoteReleaseSummary[] = [];
+  for (const item of items) {
+    if (item.draft) continue;
+    const tag = item.tag_name?.trim();
+    if (!tag) continue;
+    const version = tag.startsWith("v") ? tag.slice(1) : tag;
+    const rawDate = item.published_at?.trim() ?? "";
+    const dateMatch = /^(\d{4}-\d{2}-\d{2})/.exec(rawDate);
+    out.push({
+      version,
+      tag,
+      date: dateMatch ? dateMatch[1] : rawDate.slice(0, 10),
+      channel: classifyChannel(version, item.prerelease),
+      releaseUrl:
+        item.html_url ||
+        `https://github.com/cto-mindset/algojava-releases/releases/tag/${encodeURIComponent(tag)}`,
+      name: item.name?.trim() || tag,
+      body: item.body ?? "",
+    });
+  }
+  return out;
+}
+
+function cleanMarkdownText(raw: string): string {
+  return raw
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function parseReleaseBodyHighlights(body: string): {
+  summary: string;
+  highlights: string[];
+} {
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  const highlights: string[] = [];
+  let summary = "";
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) continue;
+
+    if (
+      /^#{1,3}\s*(Downloads|Windows Installers)/i.test(trimmed)
+    ) {
+      break;
+    }
+
+    if (/^#{1,6}\s+/.test(trimmed)) {
+      continue;
+    }
+
+    const bulletMatch = /^[-*]\s+(.+)$/.exec(trimmed);
+    if (bulletMatch) {
+      const cleaned = cleanMarkdownText(bulletMatch[1]);
+      if (cleaned && highlights.length < 10) {
+        highlights.push(cleaned);
+      }
+      continue;
+    }
+
+    if (!summary) {
+      summary = cleanMarkdownText(trimmed);
+    }
+  }
+
+  return { summary, highlights };
+}
+
+function parseSemverParts(version: string): {
+  major: number;
+  minor: number;
+  patch: number;
+  isPre: boolean;
+} {
+  const cleaned = version.startsWith("v") ? version.slice(1) : version;
+  const [base, pre] = cleaned.split("-", 2);
+  const [maj = "0", min = "0", pat = "0"] = base.split(".");
+  return {
+    major: Number.parseInt(maj, 10) || 0,
+    minor: Number.parseInt(min, 10) || 0,
+    patch: Number.parseInt(pat, 10) || 0,
+    isPre: Boolean(pre),
+  };
+}
+
+export function compareSemver(a: string, b: string): number {
+  const pa = parseSemverParts(a);
+  const pb = parseSemverParts(b);
+  if (pa.major !== pb.major) return pa.major - pb.major;
+  if (pa.minor !== pb.minor) return pa.minor - pb.minor;
+  if (pa.patch !== pb.patch) return pa.patch - pb.patch;
+  if (pa.isPre !== pb.isPre) return pa.isPre ? -1 : 1;
+  return 0;
+}
+
+export function mergeChangelogEntries(
+  staticEntries: readonly ChangelogEntry[],
+  remoteReleases: readonly RemoteReleaseSummary[],
+  fallbackSummaryEn: string,
+  fallbackSummaryUz: string
+): MergedChangelogItem[] {
+  const curated: MergedChangelogItem[] = staticEntries.map((entry) => ({
+    ...entry,
+    source: "curated",
+  }));
+
+  const existingVersions = new Set(staticEntries.map((e) => e.version));
+  const newestStaticVersion = staticEntries[0]?.version ?? "0.0.0";
+  const liveAdditions: MergedChangelogItem[] = [];
+
+  for (const remote of remoteReleases) {
+    if (remote.channel !== "stable") continue;
+    if (existingVersions.has(remote.version)) continue;
+    if (compareSemver(remote.version, newestStaticVersion) <= 0) continue;
+
+    existingVersions.add(remote.version);
+    const parsed = parseReleaseBodyHighlights(remote.body);
+    const summaryEn = parsed.summary || fallbackSummaryEn;
+    const summaryUz = parsed.summary || fallbackSummaryUz;
+
+    liveAdditions.push({
+      version: remote.version,
+      tag: remote.tag,
+      date: remote.date,
+      channel: remote.channel,
+      releaseUrl: remote.releaseUrl,
+      source: "live",
+      en: {
+        summary: summaryEn,
+        highlights: parsed.highlights,
+      },
+      uz: {
+        summary: summaryUz,
+        highlights: parsed.highlights,
+      },
+    });
+  }
+
+  return [...liveAdditions, ...curated].sort((a, b) =>
+    compareSemver(b.version, a.version)
+  );
+}
+
+function isRemoteReleaseSummaryArray(
+  value: unknown
+): value is RemoteReleaseSummary[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item) =>
+        typeof item === "object" &&
+        item !== null &&
+        typeof (item as Partial<RemoteReleaseSummary>).version === "string" &&
+        typeof (item as Partial<RemoteReleaseSummary>).tag === "string"
+    )
+  );
+}
+
+export async function fetchReleasesList(
+  signal?: AbortSignal
+): Promise<RemoteReleaseSummary[]> {
+  try {
+    const res = await fetch("/api/releases", {
+      signal,
+      headers: { Accept: "application/json" },
+    });
+    if (res.ok) {
+      const json: unknown = await res.json();
+      if (isRemoteReleaseSummaryArray(json)) {
+        return json;
+      }
+    }
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") throw err;
+  }
+
+  try {
+    const res = await fetch(
+      "https://api.github.com/repos/cto-mindset/algojava-releases/releases?per_page=15",
+      {
+        signal,
+        headers: { Accept: "application/vnd.github+json" },
+      }
+    );
+    if (res.ok) {
+      const payload = (await res.json()) as GitHubReleaseListItem[];
+      if (Array.isArray(payload)) {
+        return normalizeGitHubReleasesList(payload);
+      }
+    }
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") throw err;
+  }
+
+  return [];
+}
+
+export function useChangelogReleases(
+  fallbackSummaryEn: string,
+  fallbackSummaryUz: string
+): {
+  entries: MergedChangelogItem[];
+  syncedLive: boolean;
+} {
+  const [remoteReleases, setRemoteReleases] = useState<RemoteReleaseSummary[]>(
+    []
+  );
+  const [syncedLive, setSyncedLive] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let mounted = true;
+
+    void fetchReleasesList(controller.signal)
+      .then((list) => {
+        if (!mounted) return;
+        if (list.length > 0) {
+          setRemoteReleases(list);
+          setSyncedLive(true);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      mounted = false;
+      controller.abort();
+    };
+  }, []);
+
+  const entries = useMemo(
+    () =>
+      mergeChangelogEntries(
+        CHANGELOG_ENTRIES,
+        remoteReleases,
+        fallbackSummaryEn,
+        fallbackSummaryUz
+      ),
+    [remoteReleases, fallbackSummaryEn, fallbackSummaryUz]
+  );
+
+  return { entries, syncedLive };
 }

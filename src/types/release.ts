@@ -26,3 +26,13 @@ export interface NormalizedRelease {
   source: "live" | "fallback";
   assets: Partial<Record<PlatformKind, ReleaseAssetInfo>>;
 }
+
+export interface RemoteReleaseSummary {
+  version: string;
+  tag: string;
+  date: string;
+  channel: "stable" | "alpha" | "beta";
+  releaseUrl: string;
+  name: string;
+  body: string;
+}

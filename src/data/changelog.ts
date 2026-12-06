@@ -16,6 +16,35 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "1.4.0",
+    tag: "v1.4.0",
+    date: "2026-12-06",
+    channel: "stable",
+    releaseUrl: "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.4.0",
+    en: {
+      summary:
+        "Expected vs. Actual color-coded output diff, per-test Debug Console (stdout), Custom Test Case runner, full post-Submit hidden test debugging, and CodeMirror 6 Java autocomplete & snippets.",
+      highlights: [
+        "Expected vs. Actual Color-Coded Diff: Element-by-element array diffs with First difference at index N callouts, character-level string diffs with whitespace fallback, and explicit \"\" display for empty strings.",
+        "Per-Test Debug Console (stdout): System.out.println(...) logs are captured individually per test case with UTF-8 safe truncation (4 KB per case, 64 KB total) alongside the Console & Compiler tab.",
+        "Custom Test Case Runner (Custom Input tab): Test edge cases across int, long, double, boolean, String, int[], and String[] with sample prefill, inline validation, and optional Expected Output without affecting submission history.",
+        "Full Post-Submit Debugging for Hidden Tests: Clicking Submit reveals failing hidden test inputs, expected outputs, diffs, and per-test stdout while retaining the Hidden badge (Run stays sample-only).",
+        "CodeMirror 6 Java Autocomplete & Snippets: DSA templates (fori, forr, foreach, sout, soutf, hashmap, hashset, arraylist, arraydeque, pq, pqmax, sb, asort, freqmap, swap, bsearch), static/instance helpers (Arrays., Collections., Math., Character., Integer., Long., String., Objects., System.), comment/string-safe local identifiers, and tabSize-aware indentation — plus per-test Solution isolation and Uzbek Submit preservation.",
+      ],
+    },
+    uz: {
+      summary:
+        "Expected vs. Actual rangli diff, har bir test uchun alohida Debug Console (stdout), Maxsus test (Custom Input), Submit’dan keyin yashirin testlarni to'liq ko'rish va CodeMirror 6 Java avtoto'ldirish snippetlari.",
+      highlights: [
+        "Expected vs. Actual rangli diff: Massivlarda elementma-element farq va Birinchi farq N-indeksda ko'rsatkichi, satrlarda belgima-belgi diff hamda bo'sh satrlar uchun aniq \"\" belgisi.",
+        "Har bir test uchun alohida Debug Console (stdout): System.out.println(...) chiqishlari har bir test case ichida UTF-8 xavfsiz kesish (test uchun 4 KB, jami 64 KB) bilan alohida ko'rsatiladi.",
+        "Maxsus test (Custom Input): int, long, double, boolean, String, int[] va String[] parametrli o'z chekka holatlaringizni namuna to'ldirish va ixtiyoriy kutilgan natija bilan urinishlar tarixiga ta'sir qilmasdan sinab ko'rish.",
+        "Yuborish (Submit) dan keyin yashirin testlarni to'liq debug qilish: Hidden nishoni saqlangan holda yashirin testlarning kirish qiymati, kutilgan natijasi, diffi va stdout logi ochib ko'rsatiladi (Ishga tushirish faqat namuna testlarda qoladi).",
+        "CodeMirror 6 Java avtoto'ldirish va snippetlar: Tezkor shablonlar (fori, forr, foreach, sout, hashmap, pq, sb, bsearch va boshqalar), Arrays./Math./System. metodlari, izoh va satrlardan tozalangan lokal identifikatorlar, tabSize ga mos chekinish — hamda har bir test uchun alohida Solution izolyatsiyasi va O'zbekcha Submit tilini saqlab qolish tuzatishlari.",
+      ],
+    },
+  },
+  {
     version: "1.3.0",
     tag: "v1.3.0",
     date: "2026-12-02",

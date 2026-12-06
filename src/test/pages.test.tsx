@@ -82,9 +82,9 @@ describe("AlgoJava website pages", () => {
     expect(
       await screen.findByRole("heading", { name: "Download AlgoJava" })
     ).toBeInTheDocument();
-    expect(screen.getByText("AlgoJava_1.3.0_x64-setup.exe")).toBeInTheDocument();
-    expect(screen.getByText("AlgoJava_1.3.0_amd64.AppImage")).toBeInTheDocument();
-    expect(screen.getByText("AlgoJava_1.3.0_universal.dmg")).toBeInTheDocument();
+    expect(screen.getByText("AlgoJava_1.4.0_x64-setup.exe")).toBeInTheDocument();
+    expect(screen.getByText("AlgoJava_1.4.0_amd64.AppImage")).toBeInTheDocument();
+    expect(screen.getByText("AlgoJava_1.4.0_universal.dmg")).toBeInTheDocument();
     expect(
       screen.getByText("xattr -cr /Applications/AlgoJava.app")
     ).toBeInTheDocument();
@@ -119,6 +119,7 @@ describe("AlgoJava website pages", () => {
     expect(
       await screen.findByRole("heading", { name: "Release Changelog" })
     ).toBeInTheDocument();
+    expect(screen.getByText("v1.4.0")).toBeInTheDocument();
     expect(screen.getByText("v1.3.0")).toBeInTheDocument();
     cl.unmount();
 

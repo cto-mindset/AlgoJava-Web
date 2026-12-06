@@ -120,7 +120,7 @@
       "q4": "Linuxda qaysi paketni tanlagan ma'qul?",
       "a4": "Alohida JDK o'rnatmasdan tayyor OpenJDK 21 va avtomatik yangilanishlar uchun Snap Store (sudo snap install algojava) ni tanlang. Yoki .AppImage (istalgan distro), .deb (Ubuntu/Debian/Mint) va .rpm (Fedora/RHEL/openSUSE) paketlaridan foydalaning.",
       "q5": "Yangilanganimda yechgan masalalarim o'chib ketmaydimi?",
-      "a5": "Yo'q. Progressingiz va sozlamalaringiz dastur faylidan alohida SQLite bazasi hamda settings.json da saqlanadi — masalan, v1.3.0 ga yangilanganda ham barcha natijalaringiz saqlanib qoladi.",
+      "a5": "Yo'q. Progressingiz va sozlamalaringiz dastur faylidan alohida SQLite bazasi hamda settings.json da saqlanadi — har qanday yangi versiyaga o'tilganda ham barcha natijalaringiz saqlanib qoladi.",
       "q6": "macOS da 'damaged' yoki 'unidentified developer' desa nima qilish kerak?",
       "a6": "Apple Notarization pullik ($99/yil) Apple Developer akkauntini talab qilgani uchun bepul ad-hoc imzolangan ilovalar internetdan tushganda macOS Gatekeeper karantin belgisi qo'yadi. AlgoJava.app ni Applications papkasiga tashlagach, Terminalda 1 marta xattr -cr /Applications/AlgoJava.app buyrug'ini yurgizing (yoki System Settings → Privacy & Security → Open Anyway ni bosing)."
     },
@@ -202,7 +202,10 @@
     "title": "Yangilanishlar tarixi",
     "subtitle": "AlgoJava desktop versiyalaridagi barcha yangiliklar va yaxshilanishlar xronologiyasi.",
     "stableBadge": "Barqaror",
-    "githubTag": "GitHub da ko'rish"
+    "githubTag": "GitHub da ko'rish",
+    "liveSynced": "GitHub Releases bilan sinxron",
+    "liveBadge": "GitHub'dan jonli",
+    "fallbackSummary": "GitHub Releases da yangi AlgoJava desktop relizi chiqarildi."
   },
   "privacy": {
     "badge": "Maxfiylik kafolati",

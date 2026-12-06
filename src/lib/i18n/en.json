@@ -120,14 +120,14 @@
       "q4": "Which Linux package should I pick?",
       "a4": "Choose Snap Store (sudo snap install algojava) for zero-setup bundled OpenJDK 21 and automatic updates. Otherwise choose .AppImage for portable use across any distro, .deb for Ubuntu/Debian/Mint, or .rpm for Fedora/RHEL/openSUSE.",
       "q5": "Are my solved problems and drafts preserved when updating?",
-      "a5": "Yes. Your progress lives in your user AppData/Config SQLite database and settings.json, separate from the app binary, so upgrading (including to v1.3.0) keeps all solved problems and drafts intact.",
+      "a5": "Yes. Your progress lives in your user AppData/Config SQLite database and settings.json, separate from the app binary, so upgrading across every release keeps all solved problems and drafts intact.",
       "q6": "Why does macOS say AlgoJava is damaged or from an unidentified developer?",
       "a6": "Free ad-hoc signed macOS apps downloaded from the web carry a macOS quarantine attribute because Apple Notarization requires a paid $99/yr Apple Developer account. After dragging AlgoJava.app to /Applications, run xattr -cr /Applications/AlgoJava.app once in Terminal (or allow it in System Settings → Privacy & Security → Open Anyway)."
     },
     "community": {
       "eyebrow": "Dylan Labs Community",
       "title": "Have feedback, problem ideas, or found a bug?",
-      "body": "Join @dylanlabs for new releases or discuss ideas and report Windows/Linux issues directly in @dylanlabs_community or GitHub Issues.",
+      "body": "Join @dylanlabs for new releases or discuss ideas and report Windows, Linux, or macOS issues directly in @dylanlabs_community or GitHub Issues.",
       "ctaChannel": "Join @dylanlabs",
       "ctaGroup": "Community Chat",
       "ctaIssues": "GitHub Issues"
@@ -202,7 +202,10 @@
     "title": "Release Changelog",
     "subtitle": "Complete version history and improvements across AlgoJava desktop releases.",
     "stableBadge": "Stable",
-    "githubTag": "View tag on GitHub"
+    "githubTag": "View tag on GitHub",
+    "liveSynced": "Synced with GitHub Releases",
+    "liveBadge": "Live from GitHub",
+    "fallbackSummary": "New AlgoJava desktop release published on GitHub Releases."
   },
   "privacy": {
     "badge": "Privacy-First Guarantee",

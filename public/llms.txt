@@ -1,18 +1,19 @@
 # AlgoJava
 
-> AlgoJava is a 100% free, offline-first Java and algorithms desktop studio for Windows, Linux, and macOS built by Dilshod Fayzullayev (Dylan Labs). It offers 10 structured topics, 320 curated problems, 1,960 automated test cases, 1-Click Eclipse Temurin 21 LTS setup, safe Java auto-formatting, Daily Challenge & Spaced Repetition, full English and Latin Uzbek localization, automatic standard Java imports, local JDK compilation, and Ed25519 signed updates with zero telemetry.
+> AlgoJava is a 100% free, offline-first Java and algorithms desktop studio for Windows, Linux, and macOS built by Dilshod Fayzullayev (Dylan Labs). It offers 10 structured topics, 320 curated problems, 1,960 automated test cases, 1-Click Eclipse Temurin 21 LTS setup, safe Java auto-formatting, CodeMirror 6 Java autocomplete & snippets, color-coded output diffs, per-test stdout debugging, custom test inputs, Daily Challenge & Spaced Repetition, full English and Latin Uzbek localization, automatic standard Java imports, local JDK compilation, and Ed25519 signed updates with zero telemetry.
 
 ## Documentation & Pages
 
 - [Home](https://algojava.igris.uz/): Overview of features, 10-topic curriculum summary, and OS-aware desktop download.
 - [Download](https://algojava.igris.uz/download): Official Windows (Microsoft Store at `https://apps.microsoft.com/detail/9N59HT283LZH`, `.exe` NSIS, `.msi`), Linux (Snap Store at `https://snapcraft.io/algojava`, `.AppImage`, `.deb`, `.rpm`), and macOS (Universal `.dmg` for Apple Silicon & Intel, ad-hoc signed with `xattr -cr /Applications/AlgoJava.app` Gatekeeper instructions) installers, Ed25519 signatures, and SHA-256 verification.
 - [JDK Setup Guide](https://algojava.igris.uz/docs/jdk): Step-by-step instructions for 1-Click Temurin 21 LTS setup inside AlgoJava or manual JDK 17+ / 21 LTS installation on Windows, Linux, and macOS.
-- [Changelog](https://algojava.igris.uz/changelog): Version history and release highlights (`v1.0.0` through `v1.3.0`).
+- [Changelog](https://algojava.igris.uz/changelog): Version history and release highlights (`v1.0.0` through `v1.4.0`).
 - [Privacy Policy](https://algojava.igris.uz/privacy): Offline-first local execution guarantee with zero tracking cookies or telemetry.
 
 ## Official Releases & Community
 
 - [Live Release Metadata API](https://algojava.igris.uz/api/latest-release): Normalized JSON endpoint synced with the latest GitHub release.
+- [Live Releases Feed API](https://algojava.igris.uz/api/releases): Normalized JSON list of GitHub releases used to auto-sync newer releases onto the Changelog page.
 - [Microsoft Store (Windows)](https://apps.microsoft.com/detail/9N59HT283LZH): Official Windows 10/11 Store listing (Store ID 9N59HT283LZH).
 - [Snap Store (Linux)](https://snapcraft.io/algojava): Official Linux Snap package with bundled OpenJDK 21.
 - [GitHub Releases](https://github.com/cto-mindset/algojava-releases): Signed binary distributions and `SHA256SUMS.txt`.
