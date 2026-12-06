@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { AppRoutes } from "@/App";
 import { FALLBACK_RELEASE } from "@/data/fallbackRelease";
@@ -38,6 +38,9 @@ describe("AlgoJava website pages", () => {
       await screen.findByText(/Master Java & Algorithms/i)
     ).toBeInTheDocument();
     expect(screen.getByText("320")).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(
+      /\b(Tauri|CodeMirror|SQLite|Tailwind|@codemirror\/lint)\b/i
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "UZ" }));
     expect(
@@ -54,12 +57,15 @@ describe("AlgoJava website pages", () => {
       "src",
       "https://get.microsoft.com/images/en-us%20dark.svg"
     );
+    const heroImg = screen.getByAltText(/AlgoJava desktop/i);
+    expect(heroImg).toHaveAttribute("src", "/images/project_image.png");
 
     const themeBtn = screen.getByRole("button", {
       name: /Rang mavzusini almashtirish/i,
     });
     fireEvent.click(themeBtn);
     expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(heroImg).toHaveAttribute("src", "/images/project_image_light.png");
     expect(snapImg).toHaveAttribute(
       "src",
       "https://snapcraft.io/en/light/install.svg"
@@ -119,8 +125,37 @@ describe("AlgoJava website pages", () => {
     expect(
       await screen.findByRole("heading", { name: "Release Changelog" })
     ).toBeInTheDocument();
-    expect(screen.getByText("v1.4.0")).toBeInTheDocument();
+
+    const rcTag = screen.getByText("v1.4.5-rc.1");
+    expect(rcTag).toBeInTheDocument();
+    const rcCard = rcTag.closest("article");
+    expect(rcCard).not.toBeNull();
+    expect(within(rcCard!).getByText("Release Candidate")).toBeInTheDocument();
+    expect(
+      within(rcCard!).getByText("Preview Only · No Download")
+    ).toBeInTheDocument();
+    expect(within(rcCard!).queryByRole("link")).toBeNull();
+
+    const betaTag = screen.getByText("v1.4.2-beta");
+    expect(betaTag).toBeInTheDocument();
+    const betaCard = betaTag.closest("article");
+    expect(betaCard).not.toBeNull();
+    expect(within(betaCard!).getByText("Beta Preview")).toBeInTheDocument();
+    expect(
+      within(betaCard!).getByText("Preview Only · No Download")
+    ).toBeInTheDocument();
+    expect(within(betaCard!).queryByRole("link")).toBeNull();
+
+    const stableTag = screen.getByText("v1.4.0");
+    const stableCard = stableTag.closest("article");
+    expect(stableCard).not.toBeNull();
+    expect(
+      within(stableCard!).getByRole("link", { name: /View tag on GitHub/i })
+    ).toBeInTheDocument();
     expect(screen.getByText("v1.3.0")).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(
+      /\b(Tauri|CodeMirror|SQLite|Tailwind|@codemirror\/lint|sqlx|glib|env_clear|setpgid|killpg)\b/i
+    );
     cl.unmount();
 
     renderAppAt("/privacy");
@@ -128,5 +163,8 @@ describe("AlgoJava website pages", () => {
       await screen.findByRole("heading", { name: "Privacy Policy" })
     ).toBeInTheDocument();
     expect(screen.getByText(/Zero Telemetry, Zero Cookies/i)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(
+      /\b(Tauri|CodeMirror|SQLite|Tailwind|@codemirror\/lint|sqlx|glib|env_clear|setpgid|killpg)\b/i
+    );
   });
 });

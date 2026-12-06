@@ -31,7 +31,7 @@ export interface RemoteReleaseSummary {
   version: string;
   tag: string;
   date: string;
-  channel: "stable" | "alpha" | "beta";
+  channel: "stable" | "alpha" | "beta" | "rc";
   releaseUrl: string;
   name: string;
   body: string;

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { CHANGELOG_ENTRIES } from "@/data/changelog";
 import { FALLBACK_RELEASE } from "@/data/fallbackRelease";
 import {
+  compareSemver,
   fetchLatestRelease,
   formatBytes,
   mergeChangelogEntries,
@@ -126,10 +127,34 @@ describe("Release metadata normalizer & client", () => {
     ]);
   });
 
-  it("merges newer live stable GitHub releases above curated changelog entries", () => {
+  it("orders SemVer 2.0 prerelease stages (alpha < beta < rc < stable) and merges rc/beta releases", () => {
+    expect(compareSemver("1.4.5", "1.4.5-rc.2")).toBeGreaterThan(0);
+    expect(compareSemver("1.4.5-rc.2", "1.4.5-rc.1")).toBeGreaterThan(0);
+    expect(compareSemver("1.4.5-rc.1", "1.4.5-beta")).toBeGreaterThan(0);
+    expect(compareSemver("1.4.5-beta", "1.4.5-alpha.1")).toBeGreaterThan(0);
+
+    const list = normalizeGitHubReleasesList([
+      {
+        tag_name: "v1.4.5-rc.1",
+        published_at: "2026-12-06T12:00:00Z",
+        prerelease: true,
+      },
+    ]);
+    expect(list[0].channel).toBe("rc");
+
     const merged = mergeChangelogEntries(
       CHANGELOG_ENTRIES,
       [
+        {
+          version: "1.6.0-alpha.1",
+          tag: "v1.6.0-alpha.1",
+          date: "2026-12-12",
+          channel: "alpha",
+          releaseUrl:
+            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.6.0-alpha.1",
+          name: "alpha",
+          body: "- Unreleased alpha should remain excluded.",
+        },
         {
           version: "1.5.0",
           tag: "v1.5.0",
@@ -139,6 +164,36 @@ describe("Release metadata normalizer & client", () => {
             "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.5.0",
           name: "v1.5.0",
           body: "- Added Linked List & Graph tracks.",
+        },
+        {
+          version: "1.5.0-rc.1",
+          tag: "v1.5.0-rc.1",
+          date: "2026-12-09",
+          channel: "rc",
+          releaseUrl:
+            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.5.0-rc.1",
+          name: "v1.5.0-rc.1",
+          body: "- Release candidate verification.",
+        },
+        {
+          version: "1.5.0-beta",
+          tag: "v1.5.0-beta",
+          date: "2026-12-08",
+          channel: "beta",
+          releaseUrl:
+            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.5.0-beta",
+          name: "v1.5.0-beta",
+          body: "- Preview diagnostics.",
+        },
+        {
+          version: "1.4.2-beta",
+          tag: "v1.4.2-beta",
+          date: "2026-12-06",
+          channel: "beta",
+          releaseUrl:
+            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.4.2-beta",
+          name: "v1.4.2-beta",
+          body: "- Duplicate beta should not override curated entry.",
         },
         {
           version: "1.4.0",
@@ -166,11 +221,25 @@ describe("Release metadata normalizer & client", () => {
     );
 
     expect(merged[0].version).toBe("1.5.0");
+    expect(merged[0].channel).toBe("stable");
     expect(merged[0].source).toBe("live");
     expect(merged[0].en.summary).toBe("Fallback EN");
     expect(merged[0].uz.summary).toBe("Fallback UZ");
-    expect(merged[1].version).toBe("1.4.0");
-    expect(merged[1].source).toBe("curated");
+    expect(merged[1].version).toBe("1.5.0-rc.1");
+    expect(merged[1].channel).toBe("rc");
+    expect(merged[1].source).toBe("live");
+    expect(merged[2].version).toBe("1.5.0-beta");
+    expect(merged[2].channel).toBe("beta");
+    expect(merged[2].source).toBe("live");
+    expect(merged[3].version).toBe("1.4.5-rc.1");
+    expect(merged[3].channel).toBe("rc");
+    expect(merged[3].source).toBe("curated");
+    expect(merged[4].version).toBe("1.4.2-beta");
+    expect(merged[4].channel).toBe("beta");
+    expect(merged[4].source).toBe("curated");
+    expect(merged[5].version).toBe("1.4.0");
+    expect(merged[5].source).toBe("curated");
     expect(merged.some((e) => e.version === "1.0.0-alpha.1")).toBe(false);
+    expect(merged.some((e) => e.version === "1.6.0-alpha.1")).toBe(false);
   });
 });

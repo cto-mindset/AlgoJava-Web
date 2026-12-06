@@ -190,9 +190,10 @@ export interface MergedChangelogItem extends ChangelogEntry {
 function classifyChannel(
   version: string,
   prerelease?: boolean
-): "stable" | "alpha" | "beta" {
+): "stable" | "alpha" | "beta" | "rc" {
   const lower = version.toLowerCase();
   if (lower.includes("-alpha")) return "alpha";
+  if (lower.includes("-rc") || lower.includes("-candidate")) return "rc";
   if (lower.includes("-beta")) return "beta";
   if (prerelease) return "beta";
   return "stable";
@@ -276,7 +277,7 @@ function parseSemverParts(version: string): {
   major: number;
   minor: number;
   patch: number;
-  isPre: boolean;
+  preIdentifiers: string[];
 } {
   const cleaned = version.startsWith("v") ? version.slice(1) : version;
   const [base, pre] = cleaned.split("-", 2);
@@ -285,8 +286,31 @@ function parseSemverParts(version: string): {
     major: Number.parseInt(maj, 10) || 0,
     minor: Number.parseInt(min, 10) || 0,
     patch: Number.parseInt(pat, 10) || 0,
-    isPre: Boolean(pre),
+    preIdentifiers: pre ? pre.split(".").filter(Boolean) : [],
   };
+}
+
+function comparePreIdentifiers(a: string[], b: string[]): number {
+  const len = Math.max(a.length, b.length);
+  for (let i = 0; i < len; i += 1) {
+    const idA = a[i];
+    const idB = b[i];
+    if (idA === undefined) return -1;
+    if (idB === undefined) return 1;
+
+    const numA = /^\d+$/.test(idA) ? Number.parseInt(idA, 10) : null;
+    const numB = /^\d+$/.test(idB) ? Number.parseInt(idB, 10) : null;
+    if (numA !== null && numB !== null) {
+      if (numA !== numB) return numA - numB;
+      continue;
+    }
+    if (numA !== null) return -1;
+    if (numB !== null) return 1;
+
+    const cmp = idA.localeCompare(idB);
+    if (cmp !== 0) return cmp;
+  }
+  return 0;
 }
 
 export function compareSemver(a: string, b: string): number {
@@ -295,7 +319,10 @@ export function compareSemver(a: string, b: string): number {
   if (pa.major !== pb.major) return pa.major - pb.major;
   if (pa.minor !== pb.minor) return pa.minor - pb.minor;
   if (pa.patch !== pb.patch) return pa.patch - pb.patch;
-  if (pa.isPre !== pb.isPre) return pa.isPre ? -1 : 1;
+  const aIsPre = pa.preIdentifiers.length > 0;
+  const bIsPre = pb.preIdentifiers.length > 0;
+  if (aIsPre !== bIsPre) return aIsPre ? -1 : 1;
+  if (aIsPre) return comparePreIdentifiers(pa.preIdentifiers, pb.preIdentifiers);
   return 0;
 }
 
@@ -315,7 +342,13 @@ export function mergeChangelogEntries(
   const liveAdditions: MergedChangelogItem[] = [];
 
   for (const remote of remoteReleases) {
-    if (remote.channel !== "stable") continue;
+    if (
+      remote.channel !== "stable" &&
+      remote.channel !== "beta" &&
+      remote.channel !== "rc"
+    ) {
+      continue;
+    }
     if (existingVersions.has(remote.version)) continue;
     if (compareSemver(remote.version, newestStaticVersion) <= 0) continue;
 

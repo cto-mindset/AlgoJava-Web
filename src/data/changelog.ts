@@ -2,7 +2,7 @@ export interface ChangelogEntry {
   version: string;
   tag: string;
   date: string;
-  channel: "stable" | "alpha" | "beta";
+  channel: "stable" | "alpha" | "beta" | "rc";
   releaseUrl: string;
   en: {
     summary: string;
@@ -16,6 +16,60 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "1.4.5-rc.1",
+    tag: "v1.4.5-rc.1",
+    date: "2026-12-06",
+    channel: "rc",
+    releaseUrl: "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.4.5-rc.1",
+    en: {
+      summary:
+        "Release Candidate introducing multi-layer Rust execution protection, isolated runtime environments, pre-compile code safety screening, and hardened core security components.",
+      highlights: [
+        "Multi-Layer Local Execution Protection: Isolated runtime environments now shield your computer's personal variables and directories during every Java run.",
+        "Pre-Compile Code Safety Screening: Automatically detects and blocks unsafe system, filesystem, network, and background process calls before compilation — with instant inline editor diagnostics.",
+        "Enhanced Runtime Resource Guardrails: Tighter memory, CPU, and workspace boundaries alongside cross-platform process-tree termination keep practice sessions fast, clean, and reliable.",
+        "Hardened Rust Security Core: Upgraded core Rust security and local database components to resolve upstream advisories ahead of the next verified stable release.",
+      ],
+    },
+    uz: {
+      summary:
+        "Ko'p qatlamli Rust ijro himoyasi, ajratilgan ishchi muhit, kompilyatsiyadan oldingi xavfsizlik tekshiruvi va mustahkamlangan asosiy xavfsizlik komponentlarini taqdim etuvchi Reliz Nomzodi.",
+      highlights: [
+        "Ko'p qatlamli lokal ijro himoyasi: Har bir Java dasturi ishga tushirilganda ajratilgan muhit kompyuteringizning shaxsiy o'zgaruvchilari va papkalarini himoya qiladi.",
+        "Kompilyatsiyadan oldingi xavfsizlik tekshiruvi: Xavfli tizim, fayl tizimi, tarmoq va fon jarayoni chaqiruvlarini kompilyatsiyadan avval aniqlab bloklaydi hamda kod muharririda aniq ko'rsatadi.",
+        "Kuchaytirilgan resurs cheklovlari: Xotira, protsessor va vaqtinchalik ishchi muhit chegaralari hamda barcha operatsion tizimlarda jarayonlar daraxtini to'liq to'xtatish mexanizmi barqarorlikni oshiradi.",
+        "Mustahkamlangan Rust xavfsizlik yadrosi: Barqaror reliz oldidan asosiy Rust xavfsizlik va lokal baza komponentlari eng so'nggi himoya darajasiga yangilandi.",
+      ],
+    },
+  },
+  {
+    version: "1.4.2-beta",
+    tag: "v1.4.2-beta",
+    date: "2026-12-06",
+    channel: "beta",
+    releaseUrl: "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.4.2-beta",
+    en: {
+      summary:
+        "Real-time inline Java compiler linting with precision diagnostics and a strengthened Rust security architecture.",
+      highlights: [
+        "Real-Time Inline Compiler Linting: Instantly spot syntax and type errors directly inside the code editor with precision error underlines, gutter markers, and clear hover diagnostics — before you even inspect the console.",
+        "Exact Column & Symbol Pinpointing: Enhanced local compiler analysis now identifies exact error columns and missing symbol details for faster debugging.",
+        "Hardened Rust Security Architecture: Reinforced our native Rust runtime core with stricter archive integrity enforcement, safer local setup validation, and security-hardened core engine components.",
+        "Preview Release Policy: This beta entry previews upcoming capabilities ahead of the next verified stable release; public desktop installers remain reserved for stable builds.",
+      ],
+    },
+    uz: {
+      summary:
+        "Kod muharriri ichida real vaqtli Java kompilyator lintlash tizimi, aniq diagnostika hamda kuchaytirilgan Rust xavfsizlik arxitekturasi.",
+      highlights: [
+        "Real vaqtli ichki lintlash va xato belgilash: Sintaksis hamda tip xatolarini konsolga qaramasdan to'g'ridan-to'g'ri kod satrining o'zida qizil tagchiziq, satr indikatori va tushunarli izohlar bilan bir zumda ko'ring.",
+        "Aniq ustun va belgi (symbol) diagnostikasi: Kuchaytirilgan lokal kompilyator tahlili endi xatoning aniq ustun o'rnini va yetishmayotgan identifikator tafsilotlarini ko'rsatadi.",
+        "Kuchaytirilgan Rust xavfsizlik arxitekturasi: Nativ Rust yadrosi yanada qat'iy arxiv yaxlitligi tekshiruvlari, xavfsizroq lokal sozlash himoyasi va yangilangan xavfsizlik mexanizmlari bilan mustahkamlandi.",
+        "Sinov (Beta) siyosati: Ushbu beta yozuvi yaqinlashayotgan imkoniyatlar haqida ma'lumot beradi — yuklab olish faqat to'liq tasdiqlangan barqaror relizlar uchun ochiq.",
+      ],
+    },
+  },
+  {
     version: "1.4.0",
     tag: "v1.4.0",
     date: "2026-12-06",
@@ -23,24 +77,24 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     releaseUrl: "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.4.0",
     en: {
       summary:
-        "Expected vs. Actual color-coded output diff, per-test Debug Console (stdout), Custom Test Case runner, full post-Submit hidden test debugging, and CodeMirror 6 Java autocomplete & snippets.",
+        "Expected vs. Actual color-coded output diff, per-test Debug Console (stdout), Custom Test Case runner, full post-Submit hidden test debugging, and intelligent Java autocomplete & DSA snippets.",
       highlights: [
         "Expected vs. Actual Color-Coded Diff: Element-by-element array diffs with First difference at index N callouts, character-level string diffs with whitespace fallback, and explicit \"\" display for empty strings.",
         "Per-Test Debug Console (stdout): System.out.println(...) logs are captured individually per test case with UTF-8 safe truncation (4 KB per case, 64 KB total) alongside the Console & Compiler tab.",
         "Custom Test Case Runner (Custom Input tab): Test edge cases across int, long, double, boolean, String, int[], and String[] with sample prefill, inline validation, and optional Expected Output without affecting submission history.",
         "Full Post-Submit Debugging for Hidden Tests: Clicking Submit reveals failing hidden test inputs, expected outputs, diffs, and per-test stdout while retaining the Hidden badge (Run stays sample-only).",
-        "CodeMirror 6 Java Autocomplete & Snippets: DSA templates (fori, forr, foreach, sout, soutf, hashmap, hashset, arraylist, arraydeque, pq, pqmax, sb, asort, freqmap, swap, bsearch), static/instance helpers (Arrays., Collections., Math., Character., Integer., Long., String., Objects., System.), comment/string-safe local identifiers, and tabSize-aware indentation — plus per-test Solution isolation and Uzbek Submit preservation.",
+        "Intelligent Java Autocomplete & DSA Snippets: DSA templates (fori, forr, foreach, sout, soutf, hashmap, hashset, arraylist, arraydeque, pq, pqmax, sb, asort, freqmap, swap, bsearch), static/instance helpers (Arrays., Collections., Math., Character., Integer., Long., String., Objects., System.), comment/string-safe local identifiers, and smart indentation matching your editor preferences — plus per-test Solution isolation and Uzbek Submit preservation.",
       ],
     },
     uz: {
       summary:
-        "Expected vs. Actual rangli diff, har bir test uchun alohida Debug Console (stdout), Maxsus test (Custom Input), Submit’dan keyin yashirin testlarni to'liq ko'rish va CodeMirror 6 Java avtoto'ldirish snippetlari.",
+        "Expected vs. Actual rangli diff, har bir test uchun alohida Debug Console (stdout), Maxsus test (Custom Input), Submit’dan keyin yashirin testlarni to'liq ko'rish va aqlli Java avtoto'ldirish va DSA snippetlari.",
       highlights: [
         "Expected vs. Actual rangli diff: Massivlarda elementma-element farq va Birinchi farq N-indeksda ko'rsatkichi, satrlarda belgima-belgi diff hamda bo'sh satrlar uchun aniq \"\" belgisi.",
         "Har bir test uchun alohida Debug Console (stdout): System.out.println(...) chiqishlari har bir test case ichida UTF-8 xavfsiz kesish (test uchun 4 KB, jami 64 KB) bilan alohida ko'rsatiladi.",
         "Maxsus test (Custom Input): int, long, double, boolean, String, int[] va String[] parametrli o'z chekka holatlaringizni namuna to'ldirish va ixtiyoriy kutilgan natija bilan urinishlar tarixiga ta'sir qilmasdan sinab ko'rish.",
         "Yuborish (Submit) dan keyin yashirin testlarni to'liq debug qilish: Hidden nishoni saqlangan holda yashirin testlarning kirish qiymati, kutilgan natijasi, diffi va stdout logi ochib ko'rsatiladi (Ishga tushirish faqat namuna testlarda qoladi).",
-        "CodeMirror 6 Java avtoto'ldirish va snippetlar: Tezkor shablonlar (fori, forr, foreach, sout, hashmap, pq, sb, bsearch va boshqalar), Arrays./Math./System. metodlari, izoh va satrlardan tozalangan lokal identifikatorlar, tabSize ga mos chekinish — hamda har bir test uchun alohida Solution izolyatsiyasi va O'zbekcha Submit tilini saqlab qolish tuzatishlari.",
+        "Aqlli Java avtoto'ldirish va DSA snippetlari: Tezkor shablonlar (fori, forr, foreach, sout, hashmap, pq, sb, bsearch va boshqalar), Arrays./Math./System. metodlari, izoh va satrlardan tozalangan lokal identifikatorlar, muharrir sozlamalariga mos aqlli chekinish — hamda har bir test uchun alohida Solution izolyatsiyasi va O'zbekcha Submit tilini saqlab qolish tuzatishlari.",
       ],
     },
   },
@@ -56,7 +110,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
       highlights: [
         "1-Click Local JDK Setup: Download, SHA-256 verify, extract, and configure Eclipse Temurin 21 LTS directly inside Settings → Java Runtime (with live progress, Cancel, Remove, and safe archive cleanup).",
         "Token-Aware Java Auto-Formatter: Format on Run/Submit (toggleable in Settings) or anytime via Ctrl+Shift+F while preserving strings, text blocks, and comments verbatim.",
-        "Daily Challenge, Spaced Repetition Review Queue & Interview Countdown Timer (15m/30m/45m) powered directly by your local SQLite attempt history.",
+        "Daily Challenge, Spaced Repetition Review Queue & Interview Countdown Timer (15m/30m/45m) powered directly by your local attempt history.",
         "Carbon-Obsidian Dark Mode (#090a0f), redesigned Sidebar with Studio Dock (Ctrl+B / Alt+1), creative startup splash screen, disabled Ctrl+P print dialog, and 4 new bundled fonts (Urbanist, Space Mono, Inconsolata, Source Code Pro).",
         "Universal macOS Desktop Builds (Apple Silicon M1–M4 & Intel .dmg, ad-hoc signed with Terminal xattr -cr first-launch support) and standalone Proprietary Freeware LICENSE.",
       ],
@@ -110,7 +164,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     releaseUrl: "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.1.0",
     en: {
       summary:
-        "Fresh 100% original 320-problem Java & algorithms curriculum verified with local JDK, rich Markdown problem rendering, and seamless SQLite v2 upgrade.",
+        "Fresh 100% original 320-problem Java & algorithms curriculum verified with local JDK, rich Markdown problem rendering, and seamless local storage v2 upgrade.",
       highlights: [
         "Built an original 10-topic curriculum spanning 320 problems and 1,960 automated test cases verified end-to-end against local JDK.",
         "Added full Markdown formatting for problem statements, example explanations, hints, and solution walkthroughs.",
@@ -158,20 +212,20 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     releaseUrl: "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.0.0",
     en: {
       summary:
-        "Initial stable release of AlgoJava — offline-first Java coding studio with Tauri 2, Rust JDK runner, CodeMirror 6, SQLite analytics, and Ed25519 updates.",
+        "Initial stable release of AlgoJava — high-performance, offline-first Java engineering studio powered by a native Rust core, precision code editor, local progress analytics, and cryptographically signed updates.",
       highlights: [
         "Native Rust JDK auto-detection and isolated javac/java compilation & test harness runner with timeouts and `-Xmx` bounds.",
-        "CodeMirror 6 Java workspace with syntax highlighting, bracket matching, auto-save drafts, and editor shortcuts.",
-        "Local SQLite analytics dashboard, streak tracking, achievements, JSON backup export/import, Light/Dark themes, and Ed25519 signed auto-updates.",
+        "Dedicated Java coding workspace with syntax highlighting, bracket matching, auto-save drafts, and editor shortcuts.",
+        "Local progress analytics dashboard, streak tracking, achievements, JSON backup export/import, Light/Dark themes, and Ed25519 signed auto-updates.",
       ],
     },
     uz: {
       summary:
-        "AlgoJava ning birinchi barqaror relizi — Tauri 2, Rust JDK ijrochisi, CodeMirror 6, SQLite statistika va Ed25519 yangilanish tizimi bilan.",
+        "AlgoJava ning birinchi barqaror relizi — nativ Rust yadrosi, tezkor Java kod muharriri, lokal tahlil paneli va kriptografik imzolangan yangilanishlarga ega oflayn Java muhandislik studiyasi.",
       highlights: [
-        "Kompyuterdagi JDK ni avtomatik aniqlash va `javac`/`java` orqali ajratilgan papkada vaqt va xotira chegarasi bilan testlash.",
-        "CodeMirror 6 Java muharriri, sintaksis bo'yoqlari, qavs moslashtirish, avtomatik qoralama saqlash va tezkor tugmalar.",
-        "Lokal SQLite progress statistikasi, seriyalar (streak), yutuqlar, JSON zaxira nusxa va Ed25519 imzolangan yangilanishlar.",
+        "Kompyuterdagi JDK ni nativ Rust yordamida avtomatik aniqlash va `javac`/`java` orqali ajratilgan papkada vaqt va xotira chegarasi bilan testlash.",
+        "Professional Java kod muharriri, sintaksis bo'yoqlari, qavs moslashtirish, avtomatik qoralama saqlash va tezkor tugmalar.",
+        "Lokal progress statistikasi, seriyalar (streak), yutuqlar, JSON zaxira nusxa va Ed25519 imzolangan yangilanishlar.",
       ],
     },
   },

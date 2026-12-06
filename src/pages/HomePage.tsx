@@ -31,11 +31,13 @@ import { CURRICULUM_TOPICS } from "@/data/topics";
 import { useTranslation } from "@/lib/i18n";
 import { detectClientOs } from "@/lib/osDetect";
 import { formatBytes, useLatestRelease } from "@/lib/releaseClient";
+import { useTheme } from "@/lib/theme";
 
 const MAC_XATTR_CMD = "xattr -cr /Applications/AlgoJava.app";
 
 export function HomePage() {
   const { language, t } = useTranslation();
+  const { theme } = useTheme();
   const { release } = useLatestRelease();
   const clientOs = useMemo(() => detectClientOs(), []);
   const [downloadTab, setDownloadTab] = useState<"windows" | "linux" | "macos">(
@@ -67,7 +69,7 @@ export function HomePage() {
       return {
         label: t("home.ctaDownloadWindows"),
         href: nsis.url,
-        meta: formatBytes(nsis.sizeBytes) ?? "-setup.exe",
+        meta: formatBytes(nsis.sizeBytes) ?? ".exe",
         icon: "windows" as const,
       };
     }
@@ -82,13 +84,13 @@ export function HomePage() {
   const featureCards = [
     {
       icon: IconCoffee,
-      accent: "var(--status-success)",
+      accent: "var(--accent-light)",
       title: t("home.features.localJdkTitle"),
       body: t("home.features.localJdkBody"),
     },
     {
       icon: IconBolt,
-      accent: "var(--accent-light)",
+      accent: "var(--status-warning)",
       title: t("home.features.autoImportsTitle"),
       body: t("home.features.autoImportsBody"),
     },
@@ -100,13 +102,13 @@ export function HomePage() {
     },
     {
       icon: IconCode,
-      accent: "#a78bfa",
+      accent: "var(--accent-crimson)",
       title: t("home.features.editorTitle"),
       body: t("home.features.editorBody"),
     },
     {
       icon: IconChartBar,
-      accent: "var(--status-warning)",
+      accent: "var(--accent-light)",
       title: t("home.features.analyticsTitle"),
       body: t("home.features.analyticsBody"),
     },
@@ -218,7 +220,11 @@ export function HomePage() {
         <div className="relative z-10 mx-auto mt-12 max-w-5xl">
           <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-2 shadow-[var(--shadow-lg)]">
             <img
-              src="/images/project_image.png"
+              src={
+                theme === "light"
+                  ? "/images/project_image_light.png"
+                  : "/images/project_image.png"
+              }
               alt={t("home.screenshotAlt")}
               className="w-full rounded-[calc(var(--radius-xl)-6px)] object-cover"
             />
