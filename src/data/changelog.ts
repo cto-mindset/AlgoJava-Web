@@ -16,6 +16,37 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "1.4.5",
+    tag: "v1.4.5",
+    date: "2026-12-18",
+    channel: "stable",
+    releaseUrl: "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.4.5",
+    en: {
+      summary:
+        "Major desktop release delivering IDE-grade type-aware Java autocomplete & postfix templates, an offline Java Scratchpad playground, Submission History & Code Compare, Smart Progress Backup & Restore, real-time inline compiler diagnostics, and multi-layer Rust execution protection.",
+      highlights: [
+        "IDE-Grade Type-Aware Java Autocomplete & Postfix Templates: Context-aware dot completions tailored to exact variable and expression types (arrays, String, StringBuilder, List, Map, TreeMap, Set, TreeSet, PriorityQueue, ArrayDeque, Scanner, Stream/IntStream, Optional, BigInteger, Pattern/Matcher, System.out), chained & var inference, element access resolution, local helper methods (this.), record accessors, new constructors, postfix expansions (nums.fori, s.sout, obj.nn, obj.null, res.return), and DSA templates with Tab acceptance.",
+        "Java Scratchpad (Main.java Playground): Dedicated offline workspace for standalone Java programs with starter templates (Arrays & Print, Scanner stdin, Frequency Map), automatic standard utility imports, optional standard input, live inline diagnostics, formatting, and output copying.",
+        "Submission History & Line-by-Line Code Compare: Inspect past submissions with a unified line diff against your current editor code, another submission, or a revealed reference solution, alongside error logs and one-click code restore.",
+        "Smart Progress Backup & Restore: Preview backup contents (export date, solved count, personal notes, and submissions) before importing, switch between non-destructive Smart Merge (never downgrading solves or fastest runtimes) and Replace All, and cancel Save dialogs cleanly.",
+        "Real-Time Inline Compiler Diagnostics: Pinpoint syntax errors, type mismatches, and symbol details directly inside the workspace editor with exact line/column underlines, gutter indicators, and clear hover tooltips.",
+        "Multi-Layer Rust Execution Protection & Hardened Security Core: Clean isolated per-run environments, token- and Unicode-escape-aware pre-compile safety screening, tighter resource bounds (defense-in-depth local guardrails, not a full OS sandbox), cross-platform process cleanup, hardened JDK archive verification, and updated native Rust security components.",
+      ],
+    },
+    uz: {
+      summary:
+        "IDE darajasidagi turga asoslangan Java avtoto'ldirish va postfix shablonlari, oflayn Java Scratchpad maydoni, Yuborishlarni qator-ba-qator solishtirish, Aqlli Zaxira tiklash, real vaqtli ichki kompilyator diagnostikasi va ko'p qatlamli Rust ijro himoyasini taqdim etuvchi yirik barqaror reliz.",
+      highlights: [
+        "IDE darajasidagi turga asoslangan Java Avtoto'ldirish va Postfix shablonlar: O'zgaruvchi va zanjirli ifoda turini aniqlab (massivlar, String, StringBuilder, List, Map, TreeMap, Set, TreeSet, PriorityQueue, ArrayDeque, Scanner, Stream/IntStream, Optional, BigInteger, Pattern/Matcher, System.out) aniq metodlar chiqaradi; var tahlili, indeks/generik element turi, lokal metodlar (this.), record aksessorlari, new konstruktorlari hamda nums.fori / s.sout / obj.nn kabi postfix shablonlari bilan jihozlangan.",
+        "Java Scratchpad (Main.java maydoni): Alohida masalaga bog'lanmagan mustaqil Java tajribalari uchun tayyor shablonlar, avtomatik standart importlar, ixtiyoriy stdin (Scanner(System.in)) kiritish, jonli xato chizish va natijani nusxalash imkoniyati.",
+        "Yuborishlar tarixi va Kodni solishtirish: Oldingi yuborilgan yechimlarni muharrirdagi joriy kod, boshqa urinish yoki ochilgan namunaviy yechim bilan qator-ba-qator diff rejimida solishtirish va bir klikda muharrirga qaytarish.",
+        "Aqlli Progress Zaxirasi (Smart Backup & Restore): Importdan oldin zaxira tarkibini (eksport sanasi, yechilgan masalalar, qaydlar va urinishlar soni) ko'rish, yechilgan holatni pasaytirmaydigan Aqlli birlashtirish (Smart Merge) yoki To'liq almashtirish rejimini tanlash.",
+        "Real vaqtli ichki kompilyator diagnostikasi: Sintaksis va tip xatolarini aniq satr, ustun va symbol tafsilotlari bilan kod muharririning o'zida to'g'ridan-to'g'ri ko'rsatish.",
+        "Ko'p qatlamli Rust ijro himoyasi va xavfsizlik yadrosi: Har bir ishga tushirish uchun ajratilgan muhit, kompilyatsiyadan oldingi xavfsizlik tekshiruvi, kuchaytirilgan resurs cheklovlari, barcha tizimlarda jarayonlar daraxtini toza to'xtatish, mustahkamlangan JDK arxiv tekshiruvi va yangilangan nativ Rust xavfsizlik komponentlari.",
+      ],
+    },
+  },
+  {
     version: "1.4.5-rc.1",
     tag: "v1.4.5-rc.1",
     date: "2026-12-06",

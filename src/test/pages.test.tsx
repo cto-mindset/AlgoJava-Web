@@ -38,8 +38,12 @@ describe("AlgoJava website pages", () => {
       await screen.findByText(/Master Java & Algorithms/i)
     ).toBeInTheDocument();
     expect(screen.getByText("320")).toBeInTheDocument();
+    expect(screen.getByText("Java Scratchpad (Main.java)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Submission History & Code Compare")
+    ).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(
-      /\b(Tauri|CodeMirror|SQLite|Tailwind|@codemirror\/lint)\b/i
+      /\b(Tauri|CodeMirror|SQLite|Tailwind|@codemirror\/lint|sqlx|glib|env_clear|setpgid|killpg)\b/i
     );
 
     fireEvent.click(screen.getByRole("button", { name: "UZ" }));
@@ -124,6 +128,14 @@ describe("AlgoJava website pages", () => {
     const cl = renderAppAt("/changelog");
     expect(
       await screen.findByRole("heading", { name: "Release Changelog" })
+    ).toBeInTheDocument();
+
+    const v145Tag = screen.getByText("v1.4.5");
+    const v145Card = v145Tag.closest("article");
+    expect(v145Card).not.toBeNull();
+    expect(within(v145Card!).getByText("Stable")).toBeInTheDocument();
+    expect(
+      within(v145Card!).getByRole("link", { name: /View tag on GitHub/i })
     ).toBeInTheDocument();
 
     const rcTag = screen.getByText("v1.4.5-rc.1");

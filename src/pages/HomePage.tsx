@@ -15,6 +15,8 @@ import {
   IconCode,
   IconCoffee,
   IconDownload,
+  IconFlask,
+  IconGitCompare,
   IconLanguage,
   IconShieldCheck,
   IconSparkles,
@@ -89,6 +91,30 @@ export function HomePage() {
       body: t("home.features.localJdkBody"),
     },
     {
+      icon: IconCode,
+      accent: "var(--accent-crimson)",
+      title: t("home.features.editorTitle"),
+      body: t("home.features.editorBody"),
+    },
+    {
+      icon: IconTerminal2,
+      accent: "var(--status-info)",
+      title: t("home.features.scratchpadTitle"),
+      body: t("home.features.scratchpadBody"),
+    },
+    {
+      icon: IconGitCompare,
+      accent: "var(--accent-light)",
+      title: t("home.features.compareTitle"),
+      body: t("home.features.compareBody"),
+    },
+    {
+      icon: IconFlask,
+      accent: "var(--status-success)",
+      title: t("home.features.customRunnerTitle"),
+      body: t("home.features.customRunnerBody"),
+    },
+    {
       icon: IconBolt,
       accent: "var(--status-warning)",
       title: t("home.features.autoImportsTitle"),
@@ -101,14 +127,8 @@ export function HomePage() {
       body: t("home.features.bilingualBody"),
     },
     {
-      icon: IconCode,
-      accent: "var(--accent-crimson)",
-      title: t("home.features.editorTitle"),
-      body: t("home.features.editorBody"),
-    },
-    {
       icon: IconChartBar,
-      accent: "var(--accent-light)",
+      accent: "var(--accent-crimson)",
       title: t("home.features.analyticsTitle"),
       body: t("home.features.analyticsBody"),
     },
@@ -279,7 +299,38 @@ export function HomePage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* v1.4.5 Release Spotlight Strip */}
+        <div className="algo-surface-elevated mt-8 flex flex-col justify-between gap-4 border-[var(--accent-border)]/70 p-4 sm:flex-row sm:items-center sm:px-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-light)]">
+              <IconSparkles size={13} />
+              <span>{t("home.features.spotlightLabel")}</span>
+            </span>
+            {[
+              t("home.features.spotlightTag1"),
+              t("home.features.spotlightTag2"),
+              t("home.features.spotlightTag3"),
+              t("home.features.spotlightTag4"),
+            ].map((tagLabel) => (
+              <span
+                key={tagLabel}
+                className="rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {tagLabel}
+              </span>
+            ))}
+          </div>
+
+          <Link
+            to="/changelog"
+            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[var(--accent-light)] hover:underline"
+          >
+            <span>{t("home.features.spotlightLink")}</span>
+            <IconArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featureCards.map((feat) => {
             const Icon = feat.icon;
             return (
