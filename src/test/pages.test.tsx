@@ -92,9 +92,9 @@ describe("AlgoJava website pages", () => {
     expect(
       await screen.findByRole("heading", { name: "Download AlgoJava" })
     ).toBeInTheDocument();
-    expect(screen.getByText("AlgoJava_1.4.0_x64-setup.exe")).toBeInTheDocument();
-    expect(screen.getByText("AlgoJava_1.4.0_amd64.AppImage")).toBeInTheDocument();
-    expect(screen.getByText("AlgoJava_1.4.0_universal.dmg")).toBeInTheDocument();
+    expect(screen.getByText("AlgoJava_1.4.5_x64-setup.exe")).toBeInTheDocument();
+    expect(screen.getByText("AlgoJava_1.4.5_amd64.AppImage")).toBeInTheDocument();
+    expect(screen.getByText("AlgoJava_1.4.5_universal.dmg")).toBeInTheDocument();
     expect(
       screen.getByText("xattr -cr /Applications/AlgoJava.app")
     ).toBeInTheDocument();

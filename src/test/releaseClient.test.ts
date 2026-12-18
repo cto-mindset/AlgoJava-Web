@@ -77,7 +77,7 @@ describe("Release metadata normalizer & client", () => {
     expect(formatBytes(12_582_912)).toBe("12.0 MB");
   });
 
-  it("falls back cleanly to static verified v1.4.0 metadata when offline", async () => {
+  it("falls back cleanly to static verified v1.4.5 metadata when offline", async () => {
     const spy = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Offline"));
     try {
       const release = await fetchLatestRelease();
