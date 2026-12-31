@@ -8,7 +8,10 @@ export type TopicIconName =
   | "arrows-sort"
   | "search"
   | "refresh"
-  | "chart-bar";
+  | "chart-bar"
+  | "link"
+  | "network"
+  | "pyramid";
 
 export interface TopicOverview {
   id: string;
@@ -19,6 +22,8 @@ export interface TopicOverview {
   easyCount: number;
   mediumCount: number;
   hardCount: number;
+  isNew?: boolean;
+  typeChip?: string;
   en: {
     name: string;
     description: string;
@@ -208,6 +213,86 @@ export const CURRICULUM_TOPICS: readonly TopicOverview[] = [
     uz: {
       name: "Dinamik dasturlash",
       description: "Holat o'tishlari, optimallashtirish, ryukzak masalasi va ketma-ketlik DP",
+    },
+  },
+  {
+    id: "linked-lists",
+    order: 11,
+    icon: "link",
+    accentColor: "#ec4899",
+    totalProblems: 20,
+    easyCount: 7,
+    mediumCount: 9,
+    hardCount: 4,
+    isNew: true,
+    typeChip: "ListNode",
+    en: {
+      name: "Linked Lists",
+      description: "Pointer manipulation, reversal, fast-slow pointers, and list merging",
+    },
+    uz: {
+      name: "Bog'langan ro'yxatlar",
+      description: "Ko'rsatkichlar bilan ishlash, teskarisiga o'girish, tez-sekin ko'rsatkichlar va ro'yxatlarni birlashtirish",
+    },
+  },
+  {
+    id: "trees",
+    order: 12,
+    icon: "binary-tree",
+    accentColor: "#22c55e",
+    totalProblems: 20,
+    easyCount: 7,
+    mediumCount: 9,
+    hardCount: 4,
+    isNew: true,
+    typeChip: "TreeNode",
+    en: {
+      name: "Binary Trees & BST",
+      description: "Tree traversals, recursion, BST invariants, paths, and structural transforms",
+    },
+    uz: {
+      name: "Binar daraxtlar va BST",
+      description: "Daraxtni aylanib o'tish, rekursiya, BST invariantlari, yo'llar va strukturaviy o'zgartirishlar",
+    },
+  },
+  {
+    id: "graphs",
+    order: 13,
+    icon: "network",
+    accentColor: "#6366f1",
+    totalProblems: 20,
+    easyCount: 7,
+    mediumCount: 9,
+    hardCount: 4,
+    isNew: true,
+    typeChip: "int[][]",
+    en: {
+      name: "Graphs & Shortest Paths",
+      description: "BFS, DFS, grids, topological sort, union-find, and Dijkstra shortest paths",
+    },
+    uz: {
+      name: "Graflar va eng qisqa yo'llar",
+      description: "BFS, DFS, to'rlar (grid), topologik saralash, Union-Find va Dijkstra eng qisqa yo'l algoritmlari",
+    },
+  },
+  {
+    id: "heaps",
+    order: 14,
+    icon: "pyramid",
+    accentColor: "#f43f5e",
+    totalProblems: 20,
+    easyCount: 7,
+    mediumCount: 9,
+    hardCount: 4,
+    isNew: true,
+    typeChip: "PriorityQueue",
+    en: {
+      name: "Heaps & Priority Queues",
+      description: "Top-K selection, greedy scheduling, k-way merge, and two-heap streaming",
+    },
+    uz: {
+      name: "Uyumlar va ustuvorlik navbatlari",
+      description: "Top-K tanlash, ochko'z rejalashtirish, k-tomonlama birlashtirish va ikki uyumli oqimli qayta ishlash",
     },
   },
 ];

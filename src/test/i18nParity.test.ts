@@ -39,10 +39,10 @@ describe("Website localization parity and curriculum integrity", () => {
     }
   });
 
-  it("sums all 10 curriculum topics accurately to 320 problems", () => {
-    expect(CURRICULUM_TOPICS.length).toBe(10);
+  it("sums all 14 curriculum topics accurately to 400 problems", () => {
+    expect(CURRICULUM_TOPICS.length).toBe(14);
     const total = CURRICULUM_TOPICS.reduce((sum, t) => sum + t.totalProblems, 0);
-    expect(total).toBe(320);
+    expect(total).toBe(400);
     for (const topic of CURRICULUM_TOPICS) {
       expect(topic.easyCount + topic.mediumCount + topic.hardCount).toBe(
         topic.totalProblems

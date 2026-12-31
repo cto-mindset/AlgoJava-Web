@@ -16,6 +16,37 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: "1.5.0",
+    tag: "v1.5.0",
+    date: "2027-01-01",
+    channel: "stable",
+    releaseUrl: "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.5.0",
+    en: {
+      summary:
+        "Major studio release expanding the offline curriculum to 400 original Java problems across 14 tracks (2,440 tests), adding 4 Curated Study Plans, extending the local Java runner to 10 types (int[][], ListNode, TreeNode) with cycle guards, unveiling a redesigned orbital splash screen and glowing 14-day telemetry chart, and hardening Windows/Microsoft Store JDK reliability.",
+      highlights: [
+        "400 Original Java Problems Across 14 Tracks (2,440 Test Cases): Added +80 brand-new challenges across Linked Lists, Binary Trees & BST, Graphs & Shortest Paths, and Heaps & Priority Queues with 100% English and Latin Uzbek catalog parity.",
+        "10-Type Local Java Runner with Cycle & Size Guards: Extended local execution from 7 to 10 Java types by adding int[][] matrices/edges, ListNode linked lists, and TreeNode level-order binary trees, with 10,000-node cycle checks that fail only the affected test case cleanly.",
+        "4 Curated Study Plans: Follow Java Fundamentals Bootcamp (30), Core Data Structures (40), Interview Top 75 (75), and Graphs & DP Mastery (35) with live completion counts derived directly from your private local progress.",
+        "Redesigned Orbital Splash Screen, Telemetry Chart & Studio UI Polish: Frameless borderless-overlay orbital splash screen, glowing 14-day telemetry area chart, Easy/Medium/Hard mastery breakdown, instant problem sorting & inline bookmarking, sliding solver tabs, collapsible sidebar with live mastery progress, and upgraded Reset & License dialogs.",
+        "Windows & Microsoft Store JDK Reliability: Strips raw Windows verbatim path prefixes, extends cold-start JDK detection to 15s for antivirus-scanned environments, adds retry-hardened rollback-safe 1-Click Temurin 21 installation for deep Store folders, and surfaces persistent runtime diagnostics with one-click Copy Diagnostics.",
+        "Cross-Platform Verification & Distribution Automation: Added automated end-to-end Java execution smoke checks across all 10 types, Scratchpad stdin, and safety screening, alongside Windows winget manifest automation and updated Linux Snap & Microsoft Store metadata.",
+      ],
+    },
+    uz: {
+      summary:
+        "Oflayn o'quv dasturini 14 mavzudagi 400 ta original Java masalaga (2,440 ta test) kengaytiruvchi, 4 ta tayyor o'quv rejasini, 10 ta Java tipini (int[][], ListNode, TreeNode) sikl himoyasi bilan, yangi orbital splash ekran va 14 kunlik telemetry grafigini hamda Windows/Microsoft Store JDK ishonchliligini taqdim etuvchi yirik reliz.",
+      highlights: [
+        "14 mavzudagi 400 ta original Java masala (2,440 ta test): Bog'langan ro'yxatlar, Binar daraxtlar va BST, Graflar va eng qisqa yo'llar hamda Uyumlar va ustuvorlik navbatlari bo'yicha +80 ta yangi masala — to'liq Ingliz va lotin O'zbek tillarida.",
+        "10 tipli lokal Java ijrochisi va sikl himoyasi: int[][], ListNode va TreeNode tiplari qo'shildi; 10,000 tugunli sikl va hajm nazorati butun testlar to'plamini to'xtatmasdan faqat muammoli testni aniq xato bilan ajratadi.",
+        "4 ta tayyor o'quv rejasi: Java asoslari butkempi (30), Asosiy ma'lumotlar tuzilmalari (40), Intervyu Top 75 (75) va Graflar va DP mahorati (35) — bajarilish foizi shaxsiy lokal tarixingizdan jonli hisoblanadi.",
+        "Yangi orbital splash ekran, telemetry grafik va studiya dizayni: Chegarasiz editorial splash ekran, 14 kunlik yorqin chiziqli faollik grafigi, Oson/O'rta/Qiyin kesimidagi tahlil, tezkor saralash va saqlash, silliq solver tablari, jonli progressli sidebar hamda yangilangan Reset va Litsenziya oynalari.",
+        "Windows va Microsoft Store JDK barqarorligi: Xom Windows yo'l prefikslarini tozalash, antivirusli tizimlar uchun 15 soniyali aniqlash, uzoq Store papkalari uchun xavfsiz qayta urinish va rollback mexanizmli 1-Click Temurin 21 o'rnatuvchi hamda bir klikda nusxalanadigan diagnostika paneli.",
+        "Kross-platforma tekshiruvi va tarqatish avtomatizatsiyasi: Barcha 10 ta Java tipi, Scratchpad stdin va xavfsizlik filtrini tekshiruvchi avtomatik testlar, Windows winget manifest generatori hamda yangilangan Snap va Microsoft Store metama'lumotlari.",
+      ],
+    },
+  },
+  {
     version: "1.4.5",
     tag: "v1.4.5",
     date: "2026-12-18",

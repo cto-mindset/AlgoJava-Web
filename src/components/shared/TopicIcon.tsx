@@ -6,6 +6,9 @@ import {
   IconHash,
   IconLayersSubtract,
   IconLetterT,
+  IconLink,
+  IconNetwork,
+  IconPyramid,
   IconRefresh,
   IconRocket,
   IconSearch,
@@ -39,5 +42,11 @@ export function TopicIcon({ name, size = 18 }: TopicIconProps) {
       return <IconRefresh size={size} />;
     case "chart-bar":
       return <IconChartBar size={size} />;
+    case "link":
+      return <IconLink size={size} />;
+    case "network":
+      return <IconNetwork size={size} />;
+    case "pyramid":
+      return <IconPyramid size={size} />;
   }
 }

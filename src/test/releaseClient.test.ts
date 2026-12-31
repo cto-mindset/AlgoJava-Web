@@ -156,33 +156,33 @@ describe("Release metadata normalizer & client", () => {
           body: "- Unreleased alpha should remain excluded.",
         },
         {
-          version: "1.5.0",
-          tag: "v1.5.0",
-          date: "2026-12-10",
+          version: "1.6.0",
+          tag: "v1.6.0",
+          date: "2027-02-10",
           channel: "stable",
           releaseUrl:
-            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.5.0",
-          name: "v1.5.0",
-          body: "- Added Linked List & Graph tracks.",
+            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.6.0",
+          name: "v1.6.0",
+          body: "- Added Mock Interview mode.",
         },
         {
-          version: "1.5.0-rc.1",
-          tag: "v1.5.0-rc.1",
-          date: "2026-12-09",
+          version: "1.6.0-rc.1",
+          tag: "v1.6.0-rc.1",
+          date: "2027-02-09",
           channel: "rc",
           releaseUrl:
-            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.5.0-rc.1",
-          name: "v1.5.0-rc.1",
+            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.6.0-rc.1",
+          name: "v1.6.0-rc.1",
           body: "- Release candidate verification.",
         },
         {
-          version: "1.5.0-beta",
-          tag: "v1.5.0-beta",
-          date: "2026-12-08",
+          version: "1.6.0-beta",
+          tag: "v1.6.0-beta",
+          date: "2027-02-08",
           channel: "beta",
           releaseUrl:
-            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.5.0-beta",
-          name: "v1.5.0-beta",
+            "https://github.com/cto-mindset/algojava-releases/releases/tag/v1.6.0-beta",
+          name: "v1.6.0-beta",
           body: "- Preview diagnostics.",
         },
         {
@@ -220,28 +220,31 @@ describe("Release metadata normalizer & client", () => {
       "Fallback UZ"
     );
 
-    expect(merged[0].version).toBe("1.5.0");
+    expect(merged[0].version).toBe("1.6.0");
     expect(merged[0].channel).toBe("stable");
     expect(merged[0].source).toBe("live");
     expect(merged[0].en.summary).toBe("Fallback EN");
     expect(merged[0].uz.summary).toBe("Fallback UZ");
-    expect(merged[1].version).toBe("1.5.0-rc.1");
+    expect(merged[1].version).toBe("1.6.0-rc.1");
     expect(merged[1].channel).toBe("rc");
     expect(merged[1].source).toBe("live");
-    expect(merged[2].version).toBe("1.5.0-beta");
+    expect(merged[2].version).toBe("1.6.0-beta");
     expect(merged[2].channel).toBe("beta");
     expect(merged[2].source).toBe("live");
-    expect(merged[3].version).toBe("1.4.5");
+    expect(merged[3].version).toBe("1.5.0");
     expect(merged[3].channel).toBe("stable");
     expect(merged[3].source).toBe("curated");
-    expect(merged[4].version).toBe("1.4.5-rc.1");
-    expect(merged[4].channel).toBe("rc");
+    expect(merged[4].version).toBe("1.4.5");
+    expect(merged[4].channel).toBe("stable");
     expect(merged[4].source).toBe("curated");
-    expect(merged[5].version).toBe("1.4.2-beta");
-    expect(merged[5].channel).toBe("beta");
+    expect(merged[5].version).toBe("1.4.5-rc.1");
+    expect(merged[5].channel).toBe("rc");
     expect(merged[5].source).toBe("curated");
-    expect(merged[6].version).toBe("1.4.0");
+    expect(merged[6].version).toBe("1.4.2-beta");
+    expect(merged[6].channel).toBe("beta");
     expect(merged[6].source).toBe("curated");
+    expect(merged[7].version).toBe("1.4.0");
+    expect(merged[7].source).toBe("curated");
     expect(merged.some((e) => e.version === "1.0.0-alpha.1")).toBe(false);
     expect(merged.some((e) => e.version === "1.6.0-alpha.1")).toBe(false);
   });

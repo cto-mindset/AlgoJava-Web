@@ -37,16 +37,22 @@ describe("AlgoJava website pages", () => {
     expect(
       await screen.findByText(/Master Java & Algorithms/i)
     ).toBeInTheDocument();
-    expect(screen.getByText("320")).toBeInTheDocument();
-    expect(screen.getByText("Java Scratchpad (Main.java)")).toBeInTheDocument();
-    expect(
-      screen.getByText("Submission History & Code Compare")
-    ).toBeInTheDocument();
+    expect(screen.getByText("400")).toBeInTheDocument();
+    expect(screen.getByText("14")).toBeInTheDocument();
+    expect(screen.getByText("2,440")).toBeInTheDocument();
+    expect(screen.getByText("Offline Scratchpad")).toBeInTheDocument();
+    expect(screen.getByText("Code Compare")).toBeInTheDocument();
+    expect(screen.getByText("4 Curated Study Plans")).toBeInTheDocument();
+    expect(screen.getByText("Interview Top 75")).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(
       /\b(Tauri|CodeMirror|SQLite|Tailwind|@codemirror\/lint|sqlx|glib|env_clear|setpgid|killpg)\b/i
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "UZ" }));
+    const langTrigger = screen.getByRole("button", { name: /Switch language/i });
+    fireEvent.click(langTrigger);
+    expect(langTrigger).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(screen.getByRole("menuitemradio", { name: /O'zbekcha/i }));
+    expect(langTrigger).toHaveAttribute("aria-expanded", "false");
     expect(
       await screen.findByText(/Java va Algoritmlarni/i)
     ).toBeInTheDocument();
@@ -62,14 +68,14 @@ describe("AlgoJava website pages", () => {
       "https://get.microsoft.com/images/en-us%20dark.svg"
     );
     const heroImg = screen.getByAltText(/AlgoJava desktop/i);
-    expect(heroImg).toHaveAttribute("src", "/images/project_image.png");
+    expect(heroImg).toHaveAttribute("src", "/images/problem_page_image.png");
 
     const themeBtn = screen.getByRole("button", {
       name: /Rang mavzusini almashtirish/i,
     });
     fireEvent.click(themeBtn);
     expect(document.documentElement.getAttribute("data-theme")).toBe("light");
-    expect(heroImg).toHaveAttribute("src", "/images/project_image_light.png");
+    expect(heroImg).toHaveAttribute("src", "/images/problem_page_image_light.png");
     expect(snapImg).toHaveAttribute(
       "src",
       "https://snapcraft.io/en/light/install.svg"
@@ -130,8 +136,22 @@ describe("AlgoJava website pages", () => {
       await screen.findByRole("heading", { name: "Release Changelog" })
     ).toBeInTheDocument();
 
-    const v145Tag = screen.getByText("v1.4.5");
-    const v145Card = v145Tag.closest("article");
+    const v150Card =
+      screen
+        .getAllByText("v1.5.0")
+        .map((el) => el.closest("article"))
+        .find((el): el is HTMLElement => el !== null) ?? null;
+    expect(v150Card).not.toBeNull();
+    expect(within(v150Card!).getByText("Stable")).toBeInTheDocument();
+    expect(
+      within(v150Card!).getByRole("link", { name: /View tag on GitHub/i })
+    ).toBeInTheDocument();
+
+    const v145Card =
+      screen
+        .getAllByText("v1.4.5")
+        .map((el) => el.closest("article"))
+        .find((el): el is HTMLElement => el !== null) ?? null;
     expect(v145Card).not.toBeNull();
     expect(within(v145Card!).getByText("Stable")).toBeInTheDocument();
     expect(
