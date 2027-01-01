@@ -101,10 +101,121 @@ function isNormalizedRelease(value: unknown): value is NormalizedRelease {
   );
 }
 
+export interface UpdaterManifestPlatform {
+  url: string;
+  signature?: string;
+}
+
+export interface UpdaterManifestPayload {
+  version: string;
+  pub_date?: string;
+  platforms?: Record<string, UpdaterManifestPlatform | undefined>;
+}
+
+const RELEASE_REPO_BASE = "https://github.com/cto-mindset/algojava-releases/releases";
+
+function extractFilename(url: string): string {
+  try {
+    const pathname = new URL(url).pathname;
+    const segments = pathname.split("/").filter(Boolean);
+    return segments[segments.length - 1] ?? url;
+  } catch {
+    const segments = url.split("/").filter(Boolean);
+    return segments[segments.length - 1] ?? url;
+  }
+}
+
+/**
+ * Normalizes a release updater manifest (`latest.json`) served from GitHub CDN
+ * when the unauthenticated REST API is rate-limited.
+ */
+export function normalizeUpdaterManifest(
+  payload: UpdaterManifestPayload
+): NormalizedRelease | null {
+  if (
+    typeof payload.version !== "string" ||
+    payload.version.trim().length === 0 ||
+    !payload.platforms ||
+    typeof payload.platforms !== "object"
+  ) {
+    return null;
+  }
+
+  const rawVersion = payload.version.trim();
+  const version = rawVersion.startsWith("v") ? rawVersion.slice(1) : rawVersion;
+  const tag = `v${version}`;
+  const encodedTag = encodeURIComponent(tag);
+  const platforms = payload.platforms;
+  const matchesFallbackVersion = version === FALLBACK_RELEASE.version;
+
+  const platformMappings: Array<{
+    kind: Exclude<PlatformKind, "checksums" | "macos-dmg">;
+    entry: UpdaterManifestPlatform | undefined;
+  }> = [
+    {
+      kind: "windows-nsis",
+      entry: platforms["windows-x86_64-nsis"] ?? platforms["windows-x86_64"],
+    },
+    {
+      kind: "windows-msi",
+      entry: platforms["windows-x86_64-msi"],
+    },
+    {
+      kind: "linux-appimage",
+      entry: platforms["linux-x86_64-appimage"] ?? platforms["linux-x86_64"],
+    },
+    {
+      kind: "linux-deb",
+      entry: platforms["linux-x86_64-deb"],
+    },
+    {
+      kind: "linux-rpm",
+      entry: platforms["linux-x86_64-rpm"],
+    },
+  ];
+
+  const assets: Partial<Record<PlatformKind, ReleaseAssetInfo>> = {};
+
+  for (const { kind, entry } of platformMappings) {
+    const url = entry?.url?.trim();
+    if (!url) continue;
+    assets[kind] = {
+      kind,
+      name: extractFilename(url),
+      url,
+      signatureUrl: `${url}.sig`,
+      sizeBytes: matchesFallbackVersion
+        ? (FALLBACK_RELEASE.assets[kind]?.sizeBytes ?? null)
+        : null,
+    };
+  }
+
+  const macDmgName = `AlgoJava_${version}_universal.dmg`;
+  assets["macos-dmg"] = {
+    kind: "macos-dmg",
+    name: macDmgName,
+    url: `${RELEASE_REPO_BASE}/download/${encodedTag}/${macDmgName}`,
+    signatureUrl: null,
+    sizeBytes: matchesFallbackVersion
+      ? (FALLBACK_RELEASE.assets["macos-dmg"]?.sizeBytes ?? null)
+      : null,
+  };
+
+  return {
+    version,
+    tag,
+    publishedAt: payload.pub_date?.trim() || FALLBACK_RELEASE.publishedAt,
+    releaseUrl: `${RELEASE_REPO_BASE}/tag/${encodedTag}`,
+    checksumsUrl: `${RELEASE_REPO_BASE}/download/${encodedTag}/SHA256SUMS.txt`,
+    source: "live",
+    assets,
+  };
+}
+
 export async function fetchLatestRelease(
   signal?: AbortSignal
 ): Promise<NormalizedRelease> {
-  // 1. Prefer Cloudflare Pages Function edge cache
+  // 1. Prefer Cloudflare Worker edge endpoint
   try {
     const res = await fetch("/api/latest-release", {
       signal,
@@ -112,7 +223,10 @@ export async function fetchLatestRelease(
     });
     if (res.ok) {
       const json: unknown = await res.json();
-      if (isNormalizedRelease(json)) {
+      if (
+        isNormalizedRelease(json) &&
+        compareSemver(json.version, FALLBACK_RELEASE.version) >= 0
+      ) {
         return json;
       }
     }
@@ -132,7 +246,10 @@ export async function fetchLatestRelease(
     if (res.ok) {
       const payload = (await res.json()) as GitHubReleasePayload;
       if (payload?.tag_name && Array.isArray(payload.assets)) {
-        return normalizeGitHubRelease(payload);
+        const normalized = normalizeGitHubRelease(payload);
+        if (compareSemver(normalized.version, FALLBACK_RELEASE.version) >= 0) {
+          return normalized;
+        }
       }
     }
   } catch (err) {

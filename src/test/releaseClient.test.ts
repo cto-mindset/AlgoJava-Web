@@ -8,6 +8,7 @@ import {
   mergeChangelogEntries,
   normalizeGitHubRelease,
   normalizeGitHubReleasesList,
+  normalizeUpdaterManifest,
   parseReleaseBodyHighlights,
 } from "@/lib/releaseClient";
 
@@ -77,11 +78,101 @@ describe("Release metadata normalizer & client", () => {
     expect(formatBytes(12_582_912)).toBe("12.0 MB");
   });
 
-  it("falls back cleanly to static verified v1.4.5 metadata when offline", async () => {
+  it("falls back cleanly to static verified v1.5.0 metadata when offline", async () => {
     const spy = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Offline"));
     try {
       const release = await fetchLatestRelease();
       expect(release).toEqual(FALLBACK_RELEASE);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("normalizes updater manifest payloads with verified sizes for current version and null for future versions", () => {
+    const current = normalizeUpdaterManifest({
+      version: "1.5.0",
+      pub_date: "2026-12-31T23:06:11Z",
+      platforms: {
+        "windows-x86_64-nsis": {
+          url: "https://github.com/cto-mindset/algojava-releases/releases/download/v1.5.0/AlgoJava_1.5.0_x64-setup.exe",
+        },
+        "windows-x86_64-msi": {
+          url: "https://github.com/cto-mindset/algojava-releases/releases/download/v1.5.0/AlgoJava_1.5.0_x64_en-US.msi",
+        },
+        "linux-x86_64-appimage": {
+          url: "https://github.com/cto-mindset/algojava-releases/releases/download/v1.5.0/AlgoJava_1.5.0_amd64.AppImage",
+        },
+        "linux-x86_64-deb": {
+          url: "https://github.com/cto-mindset/algojava-releases/releases/download/v1.5.0/AlgoJava_1.5.0_amd64.deb",
+        },
+        "linux-x86_64-rpm": {
+          url: "https://github.com/cto-mindset/algojava-releases/releases/download/v1.5.0/AlgoJava-1.5.0-1.x86_64.rpm",
+        },
+      },
+    });
+
+    expect(current).not.toBeNull();
+    expect(current!.source).toBe("live");
+    expect(current!.version).toBe("1.5.0");
+    expect(current!.tag).toBe("v1.5.0");
+    expect(current!.assets["windows-nsis"]?.sizeBytes).toBe(5_733_548);
+    expect(current!.assets["windows-nsis"]?.signatureUrl).toBe(
+      "https://github.com/cto-mindset/algojava-releases/releases/download/v1.5.0/AlgoJava_1.5.0_x64-setup.exe.sig"
+    );
+    expect(current!.assets["windows-msi"]?.sizeBytes).toBe(7_413_760);
+    expect(current!.assets["linux-appimage"]?.sizeBytes).toBe(86_424_056);
+    expect(current!.assets["linux-deb"]?.sizeBytes).toBe(8_319_064);
+    expect(current!.assets["linux-rpm"]?.sizeBytes).toBe(8_323_679);
+    expect(current!.assets["macos-dmg"]?.name).toBe("AlgoJava_1.5.0_universal.dmg");
+    expect(current!.assets["macos-dmg"]?.signatureUrl).toBeNull();
+    expect(current!.assets["macos-dmg"]?.sizeBytes).toBe(16_102_949);
+
+    const future = normalizeUpdaterManifest({
+      version: "v1.6.0",
+      pub_date: "2027-02-01T12:00:00Z",
+      platforms: {
+        "windows-x86_64": {
+          url: "https://github.com/cto-mindset/algojava-releases/releases/download/v1.6.0/AlgoJava_1.6.0_x64-setup.exe",
+        },
+        "linux-x86_64": {
+          url: "https://github.com/cto-mindset/algojava-releases/releases/download/v1.6.0/AlgoJava_1.6.0_amd64.AppImage",
+        },
+      },
+    });
+
+    expect(future).not.toBeNull();
+    expect(future!.version).toBe("1.6.0");
+    expect(future!.tag).toBe("v1.6.0");
+    expect(future!.assets["windows-nsis"]?.sizeBytes).toBeNull();
+    expect(future!.assets["linux-appimage"]?.sizeBytes).toBeNull();
+    expect(future!.assets["macos-dmg"]?.name).toBe("AlgoJava_1.6.0_universal.dmg");
+    expect(future!.assets["macos-dmg"]?.sizeBytes).toBeNull();
+    expect(normalizeUpdaterManifest({ version: "", platforms: {} })).toBeNull();
+  });
+
+  it("ignores stale cached responses older than the bundled fallback release", async () => {
+    const staleRelease = {
+      ...FALLBACK_RELEASE,
+      version: "1.4.5",
+      tag: "v1.4.5",
+      publishedAt: "2026-12-18T16:22:56Z",
+    };
+
+    const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url === "/api/latest-release") {
+        return new Response(JSON.stringify(staleRelease), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return new Response("Rate limited", { status: 403 });
+    });
+
+    try {
+      const release = await fetchLatestRelease();
+      expect(release).toEqual(FALLBACK_RELEASE);
+      expect(release.version).toBe("1.5.0");
     } finally {
       spy.mockRestore();
     }
